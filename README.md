@@ -120,5 +120,10 @@ Run `python lessons/15_compare_regressors.py`. Each synthetic record receives tw
 
 **Practice.** For the 10-hour record, use the printed predictions and observed score to calculate each model's absolute error. Explain how the line can lower the overall MAE while missing this particular score by more than 26 points. Check whether 10 hours falls inside the training range for its fold.
 
-Next: move from predicting a numeric score to predicting a class and counting classification errors.
+## Lesson 16: evaluating pass/fail predictions (steps 81–83)
 
+Run `python lessons/16_pass_fail.py`. A forecast of 60 or higher predicts a pass. The observed exam mark supplies the actual label. Read down the “predicted pass” column to find the two correct pass predictions and the one false positive.
+
+**Threshold exercise.** Keep the actual pass mark at 60 and change only the forecast cutoff to 58. Trace the student with forecast 58 and actual mark 63. That student moves from false negative to true positive. Predict the new matrix before adjusting the expected counts and running the example again.
+
+Next: use the matrix to calculate precision and recall.
