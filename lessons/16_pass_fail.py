@@ -18,3 +18,10 @@ assert (tn, fp, fn, tp) == (1, 1, 2, 2)
 print("                 predicted fail  predicted pass")
 print(f"actual fail      {tn:14}  {fp:14}")
 print(f"actual pass      {fn:14}  {tp:14}")
+
+# Precision uses all predicted passes. Recall uses all actual passes.
+for metric, total in (("Precision", tp + fp), ("Recall", tp + fn)):
+    if total:
+        print(f"{metric}: {tp}/{total} = {tp / total:.1%}")
+    else:
+        print(f"{metric}: undefined (denominator is zero)")
