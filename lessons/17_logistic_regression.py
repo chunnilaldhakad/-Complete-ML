@@ -56,3 +56,9 @@ for _ in range(500):
 loss = mean(log_loss(bias + weight * x, y) for x, y in examples)
 assert loss < log_loss(0, 1)
 print(f"Mean training loss: {log_loss(0, 1):.3f} initially, {loss:.3f} after fitting")
+
+held_out = [(1.5, 0), (3.5, 1), (5.5, 0), (7.5, 1)]
+probabilities = [sigmoid(bias + weight * standardize(hours)) for hours, _ in held_out]
+for (hours, observed), probability in zip(held_out, probabilities):
+    predicted = int(probability >= 0.5)
+    print(f"{hours} hours: P(pass)={probability:.2f}, prediction={predicted}, observed={observed}")
