@@ -62,3 +62,10 @@ probabilities = [sigmoid(bias + weight * standardize(hours)) for hours, _ in hel
 for (hours, observed), probability in zip(held_out, probabilities):
     predicted = int(probability >= 0.5)
     print(f"{hours} hours: P(pass)={probability:.2f}, prediction={predicted}, observed={observed}")
+
+# The intercept-only model predicts the training pass rate for every student.
+pass_rate = mean(y for _, y in train)
+baseline_logit = log(pass_rate / (1 - pass_rate))
+baseline_loss = mean(log_loss(baseline_logit, y) for _, y in held_out)
+held_out_loss = mean(log_loss(bias + weight * standardize(x), y) for x, y in held_out)
+print(f"Held-out mean log loss: baseline={baseline_loss:.3f}, fitted={held_out_loss:.3f}")
