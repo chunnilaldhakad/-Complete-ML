@@ -120,10 +120,18 @@ Run `python lessons/15_compare_regressors.py`. Each synthetic record receives tw
 
 **Practice.** For the 10-hour record, use the printed predictions and observed score to calculate each model's absolute error. Explain how the line can lower the overall MAE while missing this particular score by more than 26 points. Check whether 10 hours falls inside the training range for its fold.
 
-## Lesson 16: evaluating pass/fail predictions (steps 81–83)
+## Lesson 16: evaluating pass/fail predictions (steps 81–84)
 
 Run `python lessons/16_pass_fail.py`. A forecast of 60 or higher predicts a pass. The observed exam mark supplies the actual label. Read down the “predicted pass” column to find the two correct pass predictions and the one false positive.
 
 **Threshold exercise.** Keep the actual pass mark at 60 and change only the forecast cutoff to 58. Trace the student with forecast 58 and actual mark 63. That student moves from false negative to true positive. Predict the new matrix before adjusting the expected counts and running the example again.
 
-Next: use the matrix to calculate precision and recall.
+Step 84 uses the matrix to calculate pass-class precision and recall.
+
+## Lesson 17: learning a pass probability (steps 85–93)
+
+Run `python lessons/17_logistic_regression.py`. Fit logistic regression to eight synthetic training records, then evaluate four separate students. The constant baseline assigns the training pass rate of 0.625 to each student.
+
+**Practice.** The fitted model gives the 5.5-hour student about a 0.93 chance of passing, but the observed outcome is fail. Calculate the probability each model assigned to the observed outcome. Take its negative natural logarithm. Which model incurs the larger loss on this row, and how does it affect the four-row average?
+
+Next: explore how regularization changes the fitted slope and the confidence of predictions.
