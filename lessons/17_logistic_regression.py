@@ -28,3 +28,12 @@ def sigmoid(score):
 assert sigmoid(0) == 0.5
 assert sigmoid(-1000) == 0 and sigmoid(1000) == 1
 print("Pass probability at a logit of 1:", round(sigmoid(1), 3))
+
+def log_loss(score, label):
+    # Positive signed_margin means the score favors the observed class.
+    signed_margin = score if label else -score
+    return max(0, -signed_margin) + log1p(exp(-abs(signed_margin)))
+
+
+assert log_loss(3, 1) < log_loss(0, 1) < log_loss(3, 0)
+print("Loss for a confident incorrect prediction:", round(log_loss(3, 0), 3))
