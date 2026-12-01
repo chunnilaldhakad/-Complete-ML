@@ -45,3 +45,14 @@ def gradients(bias, weight):
 
 
 print("Initial gradients:", gradients(0, 0))
+
+bias, weight = 0.0, 0.0
+learning_rate = 0.3
+for _ in range(500):
+    bias_gradient, weight_gradient = gradients(bias, weight)
+    bias -= learning_rate * bias_gradient
+    weight -= learning_rate * weight_gradient
+
+loss = mean(log_loss(bias + weight * x, y) for x, y in examples)
+assert loss < log_loss(0, 1)
+print(f"Mean training loss: {log_loss(0, 1):.3f} initially, {loss:.3f} after fitting")
