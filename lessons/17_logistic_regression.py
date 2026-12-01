@@ -16,3 +16,15 @@ def standardize(hours):
 
 examples = [(standardize(x), y) for x, y in train]
 assert abs(mean(x for x, _ in examples)) < 1e-12
+
+def sigmoid(score):
+    # Both branches keep the exponent nonpositive, even for extreme scores.
+    if score >= 0:
+        return 1 / (1 + exp(-score))
+    odds = exp(score)
+    return odds / (1 + odds)
+
+
+assert sigmoid(0) == 0.5
+assert sigmoid(-1000) == 0 and sigmoid(1000) == 1
+print("Pass probability at a logit of 1:", round(sigmoid(1), 3))
