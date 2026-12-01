@@ -37,3 +37,11 @@ def log_loss(score, label):
 
 assert log_loss(3, 1) < log_loss(0, 1) < log_loss(3, 0)
 print("Loss for a confident incorrect prediction:", round(log_loss(3, 0), 3))
+
+def gradients(bias, weight):
+    errors = [sigmoid(bias + weight * x) - y for x, y in examples]
+    slope_gradient = mean(error * x for error, (x, _) in zip(errors, examples))
+    return mean(errors), slope_gradient
+
+
+print("Initial gradients:", gradients(0, 0))
