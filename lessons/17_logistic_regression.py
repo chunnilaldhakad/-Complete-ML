@@ -80,3 +80,9 @@ print(f"Held-out mean log loss: baseline={baseline_loss:.3f}, fitted={held_out_l
 regularized_bias, regularized_weight = fit(l2_strength=0.1)
 assert abs(regularized_weight) < abs(weight)
 print(f"Standardized slope: original={weight:.3f}, L2={regularized_weight:.3f}")
+
+study_hours = 5.5
+x = standardize(study_hours)
+original_probability = sigmoid(bias + weight * x)
+regularized_probability = sigmoid(regularized_bias + regularized_weight * x)
+print(f"At {study_hours} hours, P(pass): original={original_probability:.3f}, L2={regularized_probability:.3f}")
