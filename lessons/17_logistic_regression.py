@@ -75,3 +75,8 @@ baseline_logit = log(pass_rate / (1 - pass_rate))
 baseline_loss = mean(log_loss(baseline_logit, y) for _, y in held_out)
 held_out_loss = mean(log_loss(bias + weight * standardize(x), y) for x, y in held_out)
 print(f"Held-out mean log loss: baseline={baseline_loss:.3f}, fitted={held_out_loss:.3f}")
+
+# Hold the data and optimizer fixed to isolate the effect of the L2 penalty.
+regularized_bias, regularized_weight = fit(l2_strength=0.1)
+assert abs(regularized_weight) < abs(weight)
+print(f"Standardized slope: original={weight:.3f}, L2={regularized_weight:.3f}")
