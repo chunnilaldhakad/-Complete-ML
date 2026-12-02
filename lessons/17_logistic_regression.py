@@ -46,12 +46,18 @@ def gradients(bias, weight):
 
 print("Initial gradients:", gradients(0, 0))
 
-bias, weight = 0.0, 0.0
-learning_rate = 0.3
-for _ in range(500):
-    bias_gradient, weight_gradient = gradients(bias, weight)
-    bias -= learning_rate * bias_gradient
-    weight -= learning_rate * weight_gradient
+def fit(l2_strength=0.0):
+    """Minimize mean training log loss plus l2_strength * weight**2 / 2."""
+    bias, weight = 0.0, 0.0
+    learning_rate = 0.3
+    for _ in range(500):
+        bias_gradient, weight_gradient = gradients(bias, weight)
+        bias -= learning_rate * bias_gradient
+        weight -= learning_rate * (weight_gradient + l2_strength * weight)
+    return bias, weight
+
+
+bias, weight = fit()
 
 loss = mean(log_loss(bias + weight * x, y) for x, y in examples)
 assert loss < log_loss(0, 1)
