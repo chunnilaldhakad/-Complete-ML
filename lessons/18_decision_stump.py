@@ -35,3 +35,15 @@ best_cutoff = min(cutoffs, key=weighted_impurity)
 gain = parent_impurity - weighted_impurity(best_cutoff)
 assert best_cutoff == 4.5 and gain > 0
 print(f"Chosen cutoff: {best_cutoff}, Gini reduction: {gain:.3f}")
+
+left, right = partition(best_cutoff)
+# A tied leaf predicts pass under this rule.
+left_prediction = int(mean(left) >= 0.5)
+right_prediction = int(mean(right) >= 0.5)
+held_out = [(1.5, 0), (3.5, 1), (5.5, 0), (7.5, 1)]
+correct = 0
+for x, observed in held_out:
+    prediction = left_prediction if x <= best_cutoff else right_prediction
+    correct += prediction == observed
+    print(f"{x} hours: predicted {prediction}, observed {observed}")
+print(f"Held-out accuracy: {correct}/{len(held_out)}")
