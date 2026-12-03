@@ -128,10 +128,18 @@ Run `python lessons/16_pass_fail.py`. A forecast of 60 or higher predicts a pass
 
 Step 84 uses the matrix to calculate pass-class precision and recall.
 
-## Lesson 17: learning a pass probability (steps 85–93)
+## Lesson 17: learning a pass probability (steps 85–96)
 
 Run `python lessons/17_logistic_regression.py`. Fit logistic regression to eight synthetic training records, then evaluate four separate students. The constant baseline assigns the training pass rate of 0.625 to each student.
 
 **Practice.** The fitted model gives the 5.5-hour student about a 0.93 chance of passing, but the observed outcome is fail. Calculate the probability each model assigned to the observed outcome. Take its negative natural logarithm. Which model incurs the larger loss on this row, and how does it affect the four-row average?
 
-Next: explore how regularization changes the fitted slope and the confidence of predictions.
+Steps 94–96 show how an L2 penalty changes the slope and the predicted pass probability at 5.5 hours.
+
+## Lesson 18: a one-split decision tree (steps 97–102)
+
+Run `python lessons/18_decision_stump.py`. The tree tries midpoints between consecutive training values and picks the cutoff with the lowest weighted Gini impurity. Each leaf predicts its majority class.
+
+**Practice.** Compare cutoffs of 2.5 and 4.5 hours. Both produce one pure leaf. Count the records in each leaf, compute the weighted impurities, and explain why 4.5 wins. Then trace the two incorrect held-out predictions through the chosen split.
+
+Next: grow a second split and compare training and held-out errors as depth increases.
