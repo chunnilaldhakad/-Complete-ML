@@ -29,3 +29,9 @@ def weighted_impurity(cutoff):
 
 for cutoff in cutoffs:
     print(f"Split {cutoff}: weighted Gini {weighted_impurity(cutoff):.3f}")
+
+# Ascending cutoffs give the smaller threshold priority in an exact tie.
+best_cutoff = min(cutoffs, key=weighted_impurity)
+gain = parent_impurity - weighted_impurity(best_cutoff)
+assert best_cutoff == 4.5 and gain > 0
+print(f"Chosen cutoff: {best_cutoff}, Gini reduction: {gain:.3f}")
