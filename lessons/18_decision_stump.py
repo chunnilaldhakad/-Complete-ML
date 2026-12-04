@@ -57,3 +57,9 @@ left_rows = [row for row in train if row[0] <= best_cutoff]
 child_cutoffs = candidate_cutoffs(left_rows)
 assert child_cutoffs == [1.5, 2.5, 3.5]
 print("Left branch candidate splits:", child_cutoffs)
+
+# The root's right branch is already pure. Split only the mixed left branch.
+child_cutoff = min(child_cutoffs, key=lambda cutoff: weighted_impurity(left_rows, cutoff))
+child_gain = gini(left) - weighted_impurity(left_rows, child_cutoff)
+assert child_cutoff == 2.5 and child_gain > 0
+print(f"Left branch split: {child_cutoff}, local Gini reduction: {child_gain:.3f}")
