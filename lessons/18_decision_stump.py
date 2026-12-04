@@ -78,3 +78,9 @@ def predict_depth_two(hours):
 
 
 assert [predict_depth_two(x) for x in (2.5, 3.5, 4.5, 5)] == [0, 1, 1, 1]
+
+for name, rows in (("Training", train), ("Held-out", held_out)):
+    stump_errors = sum((left_prediction if x <= best_cutoff else right_prediction) != y
+                       for x, y in rows)
+    deeper_errors = sum(predict_depth_two(x) != y for x, y in rows)
+    print(f"{name} errors: depth 1 = {stump_errors}/{len(rows)}, depth 2 = {deeper_errors}/{len(rows)}")
