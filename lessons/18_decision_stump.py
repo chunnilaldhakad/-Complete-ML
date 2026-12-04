@@ -63,3 +63,18 @@ child_cutoff = min(child_cutoffs, key=lambda cutoff: weighted_impurity(left_rows
 child_gain = gini(left) - weighted_impurity(left_rows, child_cutoff)
 assert child_cutoff == 2.5 and child_gain > 0
 print(f"Left branch split: {child_cutoff}, local Gini reduction: {child_gain:.3f}")
+
+lower, upper = partition(left_rows, child_cutoff)
+lower_prediction = int(mean(lower) >= 0.5)
+upper_prediction = int(mean(upper) >= 0.5)
+
+
+def predict_depth_two(hours):
+    if hours > best_cutoff:
+        return right_prediction
+    if hours <= child_cutoff:
+        return lower_prediction
+    return upper_prediction
+
+
+assert [predict_depth_two(x) for x in (2.5, 3.5, 4.5, 5)] == [0, 1, 1, 1]
