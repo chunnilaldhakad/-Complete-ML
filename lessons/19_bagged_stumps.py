@@ -87,3 +87,11 @@ print(f"Out-of-bag coverage: {len(covered)}/{len(train)}")
 if covered:
     hits = sum(majority_vote(oob_votes[i]) == train[i][1] for i in covered)
     print(f"Out-of-bag correct: {hits}/{len(covered)}")
+
+def vote_margin(hours):
+    votes = [vote(model, hours) for model, _ in ensemble]
+    return abs(2 * sum(votes) - len(votes))
+
+
+closest_hours, observed = min(held_out, key=lambda row: vote_margin(row[0]))
+print(f"Closest vote: {closest_hours} hours, margin {vote_margin(closest_hours)}, observed {observed}")
