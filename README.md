@@ -136,10 +136,18 @@ Run `python lessons/17_logistic_regression.py`. Fit logistic regression to eight
 
 Steps 94–96 show how an L2 penalty changes the slope and the predicted pass probability at 5.5 hours.
 
-## Lesson 18: a one-split decision tree (steps 97–102)
+## Lesson 18: decision trees of depths one and two (steps 97–106)
 
 Run `python lessons/18_decision_stump.py`. The tree tries midpoints between consecutive training values and picks the cutoff with the lowest weighted Gini impurity. Each leaf predicts its majority class.
 
 **Practice.** Compare cutoffs of 2.5 and 4.5 hours. Both produce one pure leaf. Count the records in each leaf, compute the weighted impurities, and explain why 4.5 wins. Then trace the two incorrect held-out predictions through the chosen split.
 
-Next: grow a second split and compare training and held-out errors as depth increases.
+Steps 103–106 grow a second split within the mixed branch and compare errors at both depths.
+
+## Lesson 19: bagging decision stumps (steps 107–117)
+
+Run `python lessons/19_bagged_stumps.py`. Train 21 one-split trees on bootstrap samples of eight synthetic students. Repeated draws give some students more influence on a split. An omitted student can receive an out-of-bag vote from that tree.
+
+**Practice.** At 3.5 study hours, eight trees vote pass and thirteen vote fail. Print the cutoffs and sampled IDs of a tree on each side of the vote. Trace how each routes the student. Compare the five-vote margin with the actual outcome. A vote margin measures agreement among trees trained on overlapping data.
+
+Next: explore how feature subsampling changes the trees in a random forest.
