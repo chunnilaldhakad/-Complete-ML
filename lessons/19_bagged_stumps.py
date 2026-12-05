@@ -67,3 +67,12 @@ def majority_vote(votes):
 query = 3.5
 votes = [vote(model, query) for model, _ in ensemble]
 print(f"Pass votes at {query} hours: {sum(votes)}/{len(votes)}, label={majority_vote(votes)}")
+
+held_out = [(1.5, 0), (3.5, 1), (5.5, 0), (7.5, 1)]
+single_model = fit_stump(train)
+single_hits = bagged_hits = 0
+for hours, observed in held_out:
+    votes = [vote(model, hours) for model, _ in ensemble]
+    single_hits += vote(single_model, hours) == observed
+    bagged_hits += majority_vote(votes) == observed
+print(f"Held-out correct: single {single_hits}/{len(held_out)}, bagged {bagged_hits}/{len(held_out)}")
