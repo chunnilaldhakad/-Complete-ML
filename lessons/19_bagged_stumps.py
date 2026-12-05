@@ -53,3 +53,17 @@ for _ in range(20):
     model = fit_stump([train[i] for i in draw])
     ensemble.append((model, set(draw)))
 print("Distinct stumps among 21 fits:", len({model for model, _ in ensemble}))
+
+def vote(model, hours):
+    cutoff, left, right = model
+    return left if cutoff is None or hours <= cutoff else right
+
+
+def majority_vote(votes):
+    # A tie predicts pass, as in the single-tree lesson.
+    return int(mean(votes) >= 0.5)
+
+
+query = 3.5
+votes = [vote(model, query) for model, _ in ensemble]
+print(f"Pass votes at {query} hours: {sum(votes)}/{len(votes)}, label={majority_vote(votes)}")
