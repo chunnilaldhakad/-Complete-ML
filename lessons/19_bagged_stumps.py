@@ -76,3 +76,8 @@ for hours, observed in held_out:
     single_hits += vote(single_model, hours) == observed
     bagged_hits += majority_vote(votes) == observed
 print(f"Held-out correct: single {single_hits}/{len(held_out)}, bagged {bagged_hits}/{len(held_out)}")
+
+oob_votes = {}
+for i, (hours, _) in enumerate(train):
+    oob_votes[i] = [vote(model, hours) for model, sampled in ensemble if i not in sampled]
+print("Eligible votes per training row:", [len(v) for v in oob_votes.values()])
