@@ -13,3 +13,7 @@ def bootstrap_ids(rng, size):
 rng = Random(42)
 first_draw = bootstrap_ids(rng, len(train))
 print("Training row IDs drawn with replacement:", first_draw)
+
+multiplicity = Counter(first_draw)
+assert sum(multiplicity.values()) == len(train)
+print("Times each selected row contributes:", sorted(multiplicity.items()))
