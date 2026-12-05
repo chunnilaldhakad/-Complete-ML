@@ -22,3 +22,27 @@ all_ids = set(range(len(train)))
 omitted = all_ids.difference(first_draw)
 assert omitted.isdisjoint(first_draw)
 print("Available for out-of-bag evaluation:", sorted(omitted))
+
+def fit_stump(rows):
+    hours = sorted({x for x, _ in rows})
+    labels = [y for _, y in rows]
+    majority = int(mean(labels) >= 0.5)
+    best = (None, majority, majority)
+    best_impurity = 2 * mean(labels) * (1 - mean(labels))
+    for low, high in zip(hours, hours[1:]):
+        cutoff = (low + high) / 2
+        left = [y for x, y in rows if x <= cutoff]
+        right = [y for x, y in rows if x > cutoff]
+        impurity = 0.0
+        for group in (left, right):
+            rate = mean(group)
+            impurity += len(group) / len(rows) * 2 * rate * (1 - rate)
+        if impurity < best_impurity:
+            best_impurity = impurity
+            best = (cutoff, int(mean(left) >= 0.5), int(mean(right) >= 0.5))
+    return best
+
+
+first_model = fit_stump([train[i] for i in first_draw])
+assert fit_stump([(2, 1), (2, 1)]) == (None, 1, 1)
+print("First stump (cutoff, left vote, right vote):", first_model)
