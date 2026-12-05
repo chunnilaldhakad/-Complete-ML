@@ -46,3 +46,10 @@ def fit_stump(rows):
 first_model = fit_stump([train[i] for i in first_draw])
 assert fit_stump([(2, 1), (2, 1)]) == (None, 1, 1)
 print("First stump (cutoff, left vote, right vote):", first_model)
+
+ensemble = [(first_model, set(first_draw))]
+for _ in range(20):
+    draw = bootstrap_ids(rng, len(train))
+    model = fit_stump([train[i] for i in draw])
+    ensemble.append((model, set(draw)))
+print("Distinct stumps among 21 fits:", len({model for model, _ in ensemble}))
