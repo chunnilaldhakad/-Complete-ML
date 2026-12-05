@@ -81,3 +81,9 @@ oob_votes = {}
 for i, (hours, _) in enumerate(train):
     oob_votes[i] = [vote(model, hours) for model, sampled in ensemble if i not in sampled]
 print("Eligible votes per training row:", [len(v) for v in oob_votes.values()])
+
+covered = [i for i, votes in oob_votes.items() if votes]
+print(f"Out-of-bag coverage: {len(covered)}/{len(train)}")
+if covered:
+    hits = sum(majority_vote(oob_votes[i]) == train[i][1] for i in covered)
+    print(f"Out-of-bag correct: {hits}/{len(covered)}")
