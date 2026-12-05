@@ -1,0 +1,15 @@
+"""Bag small decision stumps on synthetic study records."""
+from collections import Counter
+from random import Random
+from statistics import mean
+
+train = [(1, 0), (2, 0), (3, 1), (4, 0), (5, 1), (6, 1), (7, 1), (8, 1)]
+
+
+def bootstrap_ids(rng, size):
+    return [rng.randrange(size) for _ in range(size)]
+
+
+rng = Random(42)
+first_draw = bootstrap_ids(rng, len(train))
+print("Training row IDs drawn with replacement:", first_draw)
