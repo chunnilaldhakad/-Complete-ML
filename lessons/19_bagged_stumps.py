@@ -121,3 +121,11 @@ for _ in range(len(ensemble)):
     feature_stumps.append((feature, fit_feature(draw, feature)))
 
 print("Candidate feature counts:", Counter(feature for feature, _ in feature_stumps))
+
+# Compare votes on the same students using the same row draws.
+for (hours, observed), practice in zip(held_out, [3, 8, 2, 7], strict=True):
+    row = {"hours": hours, "practice": practice}
+    hours_votes = [vote(model, hours) for model, _ in ensemble]
+    mixed_votes = [vote(model, row[feature]) for feature, model in feature_stumps]
+    print(f"{hours} h, {practice} exercises: pass votes {sum(hours_votes)} (hours only), "
+          f"{sum(mixed_votes)} (sampled feature), actual={observed}")
