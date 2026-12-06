@@ -95,3 +95,17 @@ def vote_margin(hours):
 
 closest_hours, observed = min(held_out, key=lambda row: vote_margin(row[0]))
 print(f"Closest vote: {closest_hours} hours, margin {vote_margin(closest_hours)}, observed {observed}")
+
+# Give each synthetic training row a second pre-exam feature.
+practice_counts = [1, 5, 8, 2, 7, 4, 9, 6]
+features = {"hours": [hours for hours, _ in train], "practice": practice_counts}
+
+
+def fit_feature(draw, feature):
+    values = features[feature]
+    return fit_stump([(values[i], train[i][1]) for i in draw])
+
+
+# Keep the sampled students fixed while changing the available split feature.
+for feature in features:
+    print(feature, "stump on the first draw:", fit_feature(first_draw, feature))
