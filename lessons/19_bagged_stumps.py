@@ -109,3 +109,15 @@ def fit_feature(draw, feature):
 # Keep the sampled students fixed while changing the available split feature.
 for feature in features:
     print(feature, "stump on the first draw:", fit_feature(first_draw, feature))
+
+# Each stump has one split. Sample one candidate feature at that split.
+# Independent random streams let both ensembles use identical bootstrap rows.
+row_rng = Random(42)
+feature_rng = Random(17)
+feature_stumps = []
+for _ in range(len(ensemble)):
+    draw = bootstrap_ids(row_rng, len(train))
+    feature = feature_rng.choice(list(features))
+    feature_stumps.append((feature, fit_feature(draw, feature)))
+
+print("Candidate feature counts:", Counter(feature for feature, _ in feature_stumps))
