@@ -1,5 +1,6 @@
 """Bag small decision stumps on synthetic study records."""
 from collections import Counter
+from itertools import permutations
 from random import Random
 from statistics import mean
 
@@ -123,9 +124,27 @@ for _ in range(len(ensemble)):
 print("Candidate feature counts:", Counter(feature for feature, _ in feature_stumps))
 
 # Compare votes on the same students using the same row draws.
-for (hours, observed), practice in zip(held_out, [3, 8, 2, 7], strict=True):
+test_practice = [3, 8, 2, 7]
+for (hours, observed), practice in zip(held_out, test_practice, strict=True):
     row = {"hours": hours, "practice": practice}
     hours_votes = [vote(model, hours) for model, _ in ensemble]
     mixed_votes = [vote(model, row[feature]) for feature, model in feature_stumps]
     print(f"{hours} h, {practice} exercises: pass votes {sum(hours_votes)} (hours only), "
           f"{sum(mixed_votes)} (sampled feature), actual={observed}")
+
+# Permutation importance: keep the fitted trees, hours and labels fixed.
+# Reassign practice counts across students and measure the drop in accuracy.
+def accuracy_with_practice(counts):
+    hits = 0
+    for (hours, observed), practice in zip(held_out, counts, strict=True):
+        row = {"hours": hours, "practice": practice}
+        votes = [vote(model, row[feature]) for feature, model in feature_stumps]
+        hits += majority_vote(votes) == observed
+    return hits / len(held_out)
+
+
+original_accuracy = accuracy_with_practice(test_practice)
+# Four students give only 24 arrangements, so we can average over all of them.
+permuted_accuracy = mean(accuracy_with_practice(order) for order in permutations(test_practice))
+print(f"Practice permutation importance: {100 * (original_accuracy - permuted_accuracy):.1f} percentage points"
+      f" ({original_accuracy:.1%} original, {permuted_accuracy:.1%} after permutation)")
