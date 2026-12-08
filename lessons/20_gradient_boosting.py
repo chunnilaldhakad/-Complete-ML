@@ -22,3 +22,24 @@ def leaf_values(xs, errors, cutoff):
 
 
 print("Corrections for a split at 4.5 hours:", leaf_values(hours, targets, 4.5))
+
+def correction(stump, x):
+    cutoff, left, right = stump
+    return left if x <= cutoff else right
+
+
+def fit_stump(xs, errors):
+    values = sorted(set(xs))
+    if len(values) == 1:
+        return values[0], mean(errors), mean(errors)
+    candidates = []
+    for low, high in zip(values, values[1:]):
+        cutoff = (low + high) / 2
+        stump = (cutoff, *leaf_values(xs, errors, cutoff))
+        sse = sum((e - correction(stump, x)) ** 2 for x, e in zip(xs, errors, strict=True))
+        candidates.append((sse, stump))
+    return min(candidates)[1]
+
+
+first = fit_stump(hours, targets)
+print("First fitted correction stump:", first)
