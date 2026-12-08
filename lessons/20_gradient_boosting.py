@@ -14,3 +14,11 @@ def residuals(actual, fitted):
 targets = residuals(scores, predictions)
 assert sum(targets) == 0
 print("Corrections needed:", targets)
+
+def leaf_values(xs, errors, cutoff):
+    left = [e for x, e in zip(xs, errors, strict=True) if x <= cutoff]
+    right = [e for x, e in zip(xs, errors, strict=True) if x > cutoff]
+    return mean(left), mean(right)
+
+
+print("Corrections for a split at 4.5 hours:", leaf_values(hours, targets, 4.5))
