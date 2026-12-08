@@ -64,3 +64,8 @@ def predict(x, fitted_stumps):
 
 assert all(abs(predict(x, stumps) - p) < 1e-10 for x, p in zip(hours, predictions))
 print("Predicted score for 5.5 hours:", round(predict(5.5, stumps), 2))
+
+held_out = [(1.5, 49), (3.5, 62), (5.5, 66), (7.5, 79)]
+baseline_mae = mean(abs(y - initial) for x, y in held_out)
+boosted_mae = mean(abs(y - predict(x, stumps)) for x, y in held_out)
+print(f"Held-out MAE in score points: baseline {baseline_mae:.2f}, boosted {boosted_mae:.2f}")
