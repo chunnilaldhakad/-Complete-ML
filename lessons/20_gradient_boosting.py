@@ -57,3 +57,10 @@ for stage in range(2, 5):
     predictions = [p + rate * correction(stump, x) for p, x in zip(predictions, hours)]
     mse = mean(e ** 2 for e in residuals(scores, predictions))
     print(f"Stage {stage}: cutoff {stump[0]}, training MSE {mse:.2f}")
+
+def predict(x, fitted_stumps):
+    return initial + rate * sum(correction(stump, x) for stump in fitted_stumps)
+
+
+assert all(abs(predict(x, stumps) - p) < 1e-10 for x, p in zip(hours, predictions))
+print("Predicted score for 5.5 hours:", round(predict(5.5, stumps), 2))
