@@ -43,3 +43,9 @@ def fit_stump(xs, errors):
 
 first = fit_stump(hours, targets)
 print("First fitted correction stump:", first)
+
+rate = 0.5
+predictions = [initial + rate * correction(first, x) for x in hours]
+first_errors = residuals(scores, predictions)
+assert sum(e ** 2 for e in first_errors) < sum(e ** 2 for e in targets)
+print("Residuals after the first update:", first_errors)
