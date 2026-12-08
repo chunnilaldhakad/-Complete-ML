@@ -144,10 +144,18 @@ Run `python lessons/18_decision_stump.py`. The tree tries midpoints between cons
 
 Steps 103–106 grow a second split within the mixed branch and compare errors at both depths.
 
-## Lesson 19: bagging decision stumps (steps 107–117)
+## Lesson 19: bagging decision stumps (steps 107–121)
 
 Run `python lessons/19_bagged_stumps.py`. Train 21 one-split trees on bootstrap samples of eight synthetic students. Repeated draws give some students more influence on a split. An omitted student can receive an out-of-bag vote from that tree.
 
 **Practice.** At 3.5 study hours, eight trees vote pass and thirteen vote fail. Print the cutoffs and sampled IDs of a tree on each side of the vote. Trace how each routes the student. Compare the five-vote margin with the actual outcome. A vote margin measures agreement among trees trained on overlapping data.
 
-Next: explore how feature subsampling changes the trees in a random forest.
+Steps 118–121 sample split features and measure permutation importance on the held-out records.
+
+## Lesson 20: gradient boosting for numeric scores (steps 122–130)
+
+Run `python lessons/20_gradient_boosting.py`. Start with the training mean, fit a one-split tree to the residuals, and add half of each predicted correction. Each subsequent tree learns from the errors left by the preceding trees. Evaluate the four-stage model on separate synthetic records using mean absolute error.
+
+**Practice.** Trace the prediction for 3.5 hours. The first split sends equality to the left leaf, whose correction is −17 points. Starting at 65 with a learning rate of 0.5, you get 56.5 after one tree. Use the stored stumps to trace the next three updates, then check your result with `predict(3.5, stumps)`.
+
+Next: use validation data to choose the number of boosting stages before evaluating on test data.
