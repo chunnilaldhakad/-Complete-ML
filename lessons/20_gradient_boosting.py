@@ -6,3 +6,11 @@ scores = [46, 48, 50, 68, 70, 71, 82, 85]
 initial = mean(scores)
 predictions = [initial] * len(scores)
 print("Initial score prediction:", initial)
+
+def residuals(actual, fitted):
+    return [y - prediction for y, prediction in zip(actual, fitted, strict=True)]
+
+
+targets = residuals(scores, predictions)
+assert sum(targets) == 0
+print("Corrections needed:", targets)
