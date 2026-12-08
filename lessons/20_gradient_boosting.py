@@ -49,3 +49,11 @@ predictions = [initial + rate * correction(first, x) for x in hours]
 first_errors = residuals(scores, predictions)
 assert sum(e ** 2 for e in first_errors) < sum(e ** 2 for e in targets)
 print("Residuals after the first update:", first_errors)
+
+stumps = [first]
+for stage in range(2, 5):
+    stump = fit_stump(hours, residuals(scores, predictions))
+    stumps.append(stump)
+    predictions = [p + rate * correction(stump, x) for p, x in zip(predictions, hours)]
+    mse = mean(e ** 2 for e in residuals(scores, predictions))
+    print(f"Stage {stage}: cutoff {stump[0]}, training MSE {mse:.2f}")
