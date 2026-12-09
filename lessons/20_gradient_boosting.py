@@ -77,3 +77,8 @@ def model_mae(rows, fitted_stumps):
 validation_maes = [model_mae(validation, stumps[:n]) for n in range(len(stumps) + 1)]
 for n, error in enumerate(validation_maes):
     print(f"Stage {n}: validation MAE {error:.2f}")
+
+# Comparing unrounded errors preserves small differences. On a tie, take fewer trees.
+best_stage = min(range(len(validation_maes)), key=validation_maes.__getitem__)
+selected_stumps = stumps[:best_stage]
+print(f"Selected {best_stage} trees using validation MAE {validation_maes[best_stage]:.2f}")
