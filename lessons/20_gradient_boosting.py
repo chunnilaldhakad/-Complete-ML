@@ -65,7 +65,15 @@ def predict(x, fitted_stumps):
 assert all(abs(predict(x, stumps) - p) < 1e-10 for x, p in zip(hours, predictions))
 print("Predicted score for 5.5 hours:", round(predict(5.5, stumps), 2))
 
-held_out = [(1.5, 49), (3.5, 62), (5.5, 66), (7.5, 79)]
-baseline_mae = mean(abs(y - initial) for x, y in held_out)
-boosted_mae = mean(abs(y - predict(x, stumps)) for x, y in held_out)
-print(f"Held-out MAE in score points: baseline {baseline_mae:.2f}, boosted {boosted_mae:.2f}")
+# Reuse the previously inspected holdout as validation data for stage selection.
+validation = [(1.5, 49), (3.5, 62), (5.5, 66), (7.5, 79)]
+
+
+def model_mae(rows, fitted_stumps):
+    return mean(abs(y - predict(x, fitted_stumps)) for x, y in rows)
+
+
+# Stage zero is the training-mean baseline. Every later prefix is a fitted model.
+validation_maes = [model_mae(validation, stumps[:n]) for n in range(len(stumps) + 1)]
+for n, error in enumerate(validation_maes):
+    print(f"Stage {n}: validation MAE {error:.2f}")
