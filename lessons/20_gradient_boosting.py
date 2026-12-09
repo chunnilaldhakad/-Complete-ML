@@ -82,3 +82,8 @@ for n, error in enumerate(validation_maes):
 best_stage = min(range(len(validation_maes)), key=validation_maes.__getitem__)
 selected_stumps = stumps[:best_stage]
 print(f"Selected {best_stage} trees using validation MAE {validation_maes[best_stage]:.2f}")
+
+# These synthetic students were reserved for the final evaluation.
+test = [(1.25, 47), (3.75, 59), (5.25, 67), (7.75, 81)]
+test_mae = model_mae(test, selected_stumps)
+print(f"Final test MAE ({len(test)} students): {test_mae:.2f} score points")
