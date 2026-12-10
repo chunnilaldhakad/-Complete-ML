@@ -152,10 +152,18 @@ Run `python lessons/19_bagged_stumps.py`. Train 21 one-split trees on bootstrap 
 
 Steps 118–121 sample split features and measure permutation importance on the held-out records.
 
-## Lesson 20: gradient boosting for numeric scores (steps 122–130)
+## Lesson 20: gradient boosting for numeric scores (steps 122–133)
 
 Run `python lessons/20_gradient_boosting.py`. Start with the training mean, fit a one-split tree to the residuals, and add half of each predicted correction. Each subsequent tree learns from the errors left by the preceding trees. Evaluate the four-stage model on separate synthetic records using mean absolute error.
 
 **Practice.** Trace the prediction for 3.5 hours. The first split sends equality to the left leaf, whose correction is −17 points. Starting at 65 with a learning rate of 0.5, you get 56.5 after one tree. Use the stored stumps to trace the next three updates, then check your result with `predict(3.5, stumps)`.
 
-Next: use validation data to choose the number of boosting stages before evaluating on test data.
+Steps 131–133 choose the boosting stage by validation MAE and evaluate the selected stage on a separate test set.
+
+## Lesson 21: k-nearest neighbors regression (steps 134–139)
+
+Run `python lessons/21_knn_regression.py`. Use study hours and practice counts to find similar students. Scale distances using the training rows, average the nearest scores, and select the neighborhood size by validation error.
+
+**Practice.** For the query (6 hours, 35 questions), compare the records (2, 35) and (5, 40). Calculate their raw distances, then divide each coordinate difference by its training standard deviation before recalculating. Explain why a different student becomes the nearest neighbor. Try predicting with all eight neighbors and compare the result with the training-mean baseline.
+
+Next: use distance to cluster unlabeled examples.
