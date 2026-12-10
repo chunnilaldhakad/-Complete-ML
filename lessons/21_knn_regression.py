@@ -30,3 +30,15 @@ def predict(x, k):
 
 assert predict(query, 1) == neighbors[0][1]
 print("Three-neighbor score:", predict(query, 3))
+
+validation = [((1.5, 15), 48), ((3.5, 50), 67), ((6.5, 70), 81)]
+
+
+def mae(rows, k):
+    return mean(abs(y - predict(x, k)) for x, y in rows)
+
+
+errors = {k: mae(validation, k) for k in (1, 3, 5)}
+best_k = min(errors, key=errors.get)
+print("Validation MAE by k:", errors)
+print("Selected k:", best_k)
