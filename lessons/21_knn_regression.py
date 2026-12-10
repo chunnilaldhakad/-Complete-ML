@@ -19,3 +19,14 @@ def distance(a, b):
 
 neighbors = sorted(train, key=lambda row: distance(query, row[0]))
 print("Nearest after scaling:", neighbors[0])
+
+def predict(x, k):
+    if not 1 <= k <= len(train):
+        raise ValueError("k must be between 1 and the training size")
+    # Stable sorting breaks distance ties by the original training order.
+    ranked = sorted(train, key=lambda row: distance(x, row[0]))
+    return mean(score for _, score in ranked[:k])
+
+
+assert predict(query, 1) == neighbors[0][1]
+print("Three-neighbor score:", predict(query, 3))
