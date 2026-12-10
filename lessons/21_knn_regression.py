@@ -42,3 +42,8 @@ errors = {k: mae(validation, k) for k in (1, 3, 5)}
 best_k = min(errors, key=errors.get)
 print("Validation MAE by k:", errors)
 print("Selected k:", best_k)
+
+test = [((2.5, 27), 57), ((4.5, 42), 71), ((7.5, 89), 88)]
+baseline = mean(y for _, y in train)
+baseline_mae = mean(abs(y - baseline) for _, y in test)
+print(f"Test MAE in marks: training mean {baseline_mae:.2f}, KNN {mae(test, best_k):.2f}")
