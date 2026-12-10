@@ -8,3 +8,14 @@ train = [((1, 10), 45), ((2, 35), 56), ((3, 20), 58), ((4, 60), 72),
 query = (6, 35)
 raw_neighbors = sorted(train, key=lambda row: dist(query, row[0]))
 print("Nearest in raw units:", raw_neighbors[0])
+
+# Centering cancels in pairwise differences; divide each difference by its training SD.
+scales = [pstdev(column) or 1.0 for column in zip(*(x for x, _ in train))]
+
+
+def distance(a, b):
+    return sum(((u - v) / scale) ** 2 for u, v, scale in zip(a, b, scales, strict=True)) ** 0.5
+
+
+neighbors = sorted(train, key=lambda row: distance(query, row[0]))
+print("Nearest after scaling:", neighbors[0])
