@@ -13,3 +13,15 @@ def assign(points, centers):
 
 labels = assign(sessions, centers)
 print("First assignments (zero-based cluster IDs):", labels)
+
+def update_centers(points, labels, previous):
+    updated = []
+    for i, old_center in enumerate(previous):
+        members = [p for p, label in zip(points, labels, strict=True) if label == i]
+        # Keep the previous center if a cluster receives no sessions.
+        updated.append(tuple(map(mean, zip(*members))) if members else old_center)
+    return updated
+
+
+centers = update_centers(sessions, labels, centers)
+print("Centers after averaging the first groups:", centers)
