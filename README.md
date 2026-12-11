@@ -166,4 +166,10 @@ Run `python lessons/21_knn_regression.py`. Use study hours and practice counts t
 
 **Practice.** For the query (6 hours, 35 questions), compare the records (2, 35) and (5, 40). Calculate their raw distances, then divide each coordinate difference by its training standard deviation before recalculating. Explain why a different student becomes the nearest neighbor. Try predicting with all eight neighbors and compare the result with the training-mean baseline.
 
-Next: use distance to cluster unlabeled examples.
+## Lesson 22: k-means clustering (steps 140–143)
+
+Run `python lessons/22_kmeans.py`. Group six synthetic study sessions by reading hours and problem-solving hours. Assign each session to its nearest center, average the coordinates in each group, and repeat until memberships stabilize.
+
+**Practice.** The session (2, 1) starts as center 1. After the first update the centers are (1, 1.5) and (5.25, 5). Compare the squared distances from (2, 1) to these new centers to explain why it joins cluster 0. Then use the final centers to check the reported inertia (the sum of squared distances within clusters).
+
+Next: compare clusterings from different starting centers and different choices of k.
