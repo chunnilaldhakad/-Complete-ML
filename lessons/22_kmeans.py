@@ -55,3 +55,9 @@ def partition(labels):
 
 _, reversed_labels = fit(sessions, [sessions[-1], sessions[0]])
 print("Same groups after swapping center order:", partition(labels) == partition(reversed_labels))
+
+# Each tuple is one measurement on a line. Where does the gap fall after fitting?
+line = [(0,), (4,), (5,), (9,)]
+for starts in [(line[0], line[1]), (line[1], line[2])]:
+    fitted, groups = fit(line, starts)
+    print("Starting centers:", starts, "Final centers:", fitted, "Groups:", groups)
