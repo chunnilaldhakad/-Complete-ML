@@ -1,4 +1,5 @@
 """Group synthetic study sessions by hours spent reading and solving problems."""
+from itertools import combinations
 from math import dist
 from statistics import mean
 
@@ -69,3 +70,11 @@ def within_sum(points, centers, groups):
 
 for starts in [(line[0], line[1]), (line[1], line[2])]:
     print("Starting centers:", starts, "Inertia:", within_sum(line, *fit(line, starts)))
+
+def best_restart(points, k):
+    # Enumerating starts is practical here because the teaching dataset is tiny.
+    fits = (fit(points, starts) for starts in combinations(points, k))
+    return min(fits, key=lambda result: within_sum(points, *result))
+
+
+print("Best observed-start inertia on the line:", within_sum(line, *best_restart(line, 2)))
