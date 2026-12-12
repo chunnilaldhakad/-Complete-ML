@@ -83,3 +83,7 @@ scores = {}
 for k in range(1, 5):
     scores[k] = within_sum(sessions, *best_restart(sessions, k))
     print(f"k={k}: inertia={scores[k]:.3f}")
+
+for k in range(2, 5):
+    print(f"Adding center {k} reduces inertia by {scores[k - 1] - scores[k]:.3f}")
+# Look for a large early drop followed by smaller gains. An elbow is a heuristic.
