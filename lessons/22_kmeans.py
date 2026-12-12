@@ -104,3 +104,9 @@ def silhouette(points, groups, index):
 
 
 print("First session's silhouette:", round(silhouette(sessions, labels, 0), 3))
+
+for k in range(2, 5):
+    _, groups = best_restart(sessions, k)
+    average = mean(silhouette(sessions, groups, i) for i in range(len(sessions)))
+    print(f"k={k}: mean silhouette={average:.3f}")
+# A higher score indicates tighter groups relative to their nearest alternative.
