@@ -87,3 +87,20 @@ for k in range(1, 5):
 for k in range(2, 5):
     print(f"Adding center {k} reduces inertia by {scores[k - 1] - scores[k]:.3f}")
 # Look for a large early drop followed by smaller gains. An elbow is a heuristic.
+
+def silhouette(points, groups, index):
+    own = groups[index]
+    peers = [p for i, p in enumerate(points) if groups[i] == own and i != index]
+    others = set(groups) - {own}
+    if not others:
+        raise ValueError("Silhouette requires at least two occupied clusters")
+    if not peers:
+        return 0.0  # Conventional score for a singleton cluster.
+    point = points[index]
+    a = mean(dist(point, peer) for peer in peers)
+    b = min(mean(dist(point, p) for p, label in zip(points, groups, strict=True)
+                 if label == group) for group in others)
+    return (b - a) / max(a, b) if max(a, b) else 0.0
+
+
+print("First session's silhouette:", round(silhouette(sessions, labels, 0), 3))
