@@ -78,3 +78,8 @@ def best_restart(points, k):
 
 
 print("Best observed-start inertia on the line:", within_sum(line, *best_restart(line, 2)))
+
+scores = {}
+for k in range(1, 5):
+    scores[k] = within_sum(sessions, *best_restart(sessions, k))
+    print(f"k={k}: inertia={scores[k]:.3f}")
