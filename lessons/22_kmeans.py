@@ -110,3 +110,7 @@ for k in range(2, 5):
     average = mean(silhouette(sessions, groups, i) for i in range(len(sessions)))
     print(f"k={k}: mean silhouette={average:.3f}")
 # A higher score indicates tighter groups relative to their nearest alternative.
+
+new_session = (5, 6)
+group = assign([new_session], centers)[0]
+print("New session:", new_session, "Nearest learned center:", centers[group])
