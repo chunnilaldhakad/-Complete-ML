@@ -26,17 +26,24 @@ def update_centers(points, labels, previous):
 centers = update_centers(sessions, labels, centers)
 print("Centers after averaging the first groups:", centers)
 
-# Alternate assignments and means until the memberships stop changing.
-for _ in range(100):
-    next_labels = assign(sessions, centers)
-    if next_labels == labels:
-        break
-    labels = next_labels
-    centers = update_centers(sessions, labels, centers)
-else:
+def fit(points, initial_centers):
+    """Alternate assignment and averaging until every membership is stable."""
+    current = list(initial_centers)
+    groups = assign(points, current)
+    for _ in range(100):
+        current = update_centers(points, groups, current)
+        next_groups = assign(points, current)
+        if next_groups == groups:
+            return current, groups
+        groups = next_groups
     raise RuntimeError("The iteration limit was reached before convergence")
 
+
+centers, labels = fit(sessions, [sessions[0], sessions[2]])
 inertia = sum(dist(point, centers[label]) ** 2 for point, label in zip(sessions, labels, strict=True))
 print("Final memberships:", labels)
 print("Final centers:", centers)
 print(f"Within-cluster sum of squared distances: {inertia:.3f}")
+
+alternate_centers, alternate_labels = fit(sessions, [sessions[0], sessions[-1]])
+print("Memberships when the starts are far apart:", alternate_labels)
