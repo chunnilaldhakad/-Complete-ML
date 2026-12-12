@@ -61,3 +61,11 @@ line = [(0,), (4,), (5,), (9,)]
 for starts in [(line[0], line[1]), (line[1], line[2])]:
     fitted, groups = fit(line, starts)
     print("Starting centers:", starts, "Final centers:", fitted, "Groups:", groups)
+
+def within_sum(points, centers, groups):
+    return sum(dist(point, centers[group]) ** 2
+               for point, group in zip(points, groups, strict=True))
+
+
+for starts in [(line[0], line[1]), (line[1], line[2])]:
+    print("Starting centers:", starts, "Inertia:", within_sum(line, *fit(line, starts)))
