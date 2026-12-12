@@ -47,3 +47,11 @@ print(f"Within-cluster sum of squared distances: {inertia:.3f}")
 
 alternate_centers, alternate_labels = fit(sessions, [sessions[0], sessions[-1]])
 print("Memberships when the starts are far apart:", alternate_labels)
+
+def partition(labels):
+    return {frozenset(i for i, group in enumerate(labels) if group == label)
+            for label in set(labels)}
+
+
+_, reversed_labels = fit(sessions, [sessions[-1], sessions[0]])
+print("Same groups after swapping center order:", partition(labels) == partition(reversed_labels))
