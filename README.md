@@ -172,4 +172,8 @@ Run `python lessons/22_kmeans.py`. Group six synthetic study sessions by reading
 
 **Practice.** The session (2, 1) starts as center 1. After the first update the centers are (1, 1.5) and (5.25, 5). Compare the squared distances from (2, 1) to these new centers to explain why it joins cluster 0. Then use the final centers to check the reported inertia (the sum of squared distances within clusters).
 
-Next: compare clusterings from different starting centers and different choices of k.
+Run `python lessons/22_kmeans.py` to compare different starts, inertia and mean silhouette. The six-session example has its largest inertia drop from one to two centers. Compare the silhouettes for two and three centers before choosing a grouping.
+
+**Exercise.** In the three-cluster fit, find a session with no other member in its cluster. Its distance to its own center is zero. Explain why the example assigns it a silhouette of zero anyway. A singleton contributes zero inertia, but there is no second member from which to measure within-group cohesion.
+
+Next: explore how changing feature scales can change distance-based clusters.
