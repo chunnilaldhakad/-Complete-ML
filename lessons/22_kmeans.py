@@ -123,3 +123,15 @@ _, mixed_groups = best_restart(mixed_units, 2)
 print("Both axes in hours:", hour_groups)
 print("Solving axis in minutes:", mixed_groups)
 # A one-hour solving difference now contributes 60² times as much squared distance.
+
+# Set the intended metric explicitly: one hour on either activity has equal weight.
+def session_in_hours(reading_hours, solving_minutes):
+    return reading_hours, solving_minutes / 60
+
+
+canonical = [session_in_hours(*session) for session in mixed_units]
+canonical_centers, canonical_groups = best_restart(canonical, 2)
+print("Original grouping recovered:", partition(canonical_groups) == partition(hour_groups))
+query = session_in_hours(4, 120)
+print("Center for 4 reading hours and 120 solving minutes:",
+      canonical_centers[assign([query], canonical_centers)[0]])
