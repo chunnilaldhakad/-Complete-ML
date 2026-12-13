@@ -114,3 +114,12 @@ for k in range(2, 5):
 new_session = (5, 6)
 group = assign([new_session], centers)[0]
 print("New session:", new_session, "Nearest learned center:", centers[group])
+
+# Four sessions form a rectangle: (reading hours, problem-solving hours).
+rectangle = [(1, 1), (1, 3), (5, 1), (5, 3)]
+mixed_units = [(reading, 60 * solving) for reading, solving in rectangle]
+_, hour_groups = best_restart(rectangle, 2)
+_, mixed_groups = best_restart(mixed_units, 2)
+print("Both axes in hours:", hour_groups)
+print("Solving axis in minutes:", mixed_groups)
+# A one-hour solving difference now contributes 60² times as much squared distance.
