@@ -166,7 +166,7 @@ Run `python lessons/21_knn_regression.py`. Use study hours and practice counts t
 
 **Practice.** For the query (6 hours, 35 questions), compare the records (2, 35) and (5, 40). Calculate their raw distances, then divide each coordinate difference by its training standard deviation before recalculating. Explain why a different student becomes the nearest neighbor. Try predicting with all eight neighbors and compare the result with the training-mean baseline.
 
-## Lesson 22: k-means clustering (steps 140–157)
+## Lesson 22: k-means clustering (steps 140–158)
 
 Run `python lessons/22_kmeans.py`. Group six synthetic study sessions by reading hours and problem-solving hours. Assign each session to its nearest center, average the coordinates in each group, and repeat until memberships stabilize.
 
@@ -178,4 +178,14 @@ Run `python lessons/22_kmeans.py` to compare different starts, inertia and mean 
 
 **Practice with feature weights.** In the four-session rectangle at the end of the script, multiply solving hours by a positive weight `w` before fitting. The horizontal span is 4 and the vertical span becomes `2w`. Predict when the best two-cluster split changes direction. Test `w = 1, 2, 3` with `best_restart`. At `w = 2` the rectangle is square, so splitting by reading or by solving gives the same inertia. Compare memberships and inertia to see which tied solution the implementation returns.
 
-Next: investigate how an outlier shifts a cluster center.
+**Step 158 · How far does an outlier pull the center?** Run `python -i lessons/22_kmeans.py`, then add one unusually long reading session and refit with the same two clusters.
+
+```python
+extra_session = (10, 6)
+new_centers, new_labels = best_restart(sessions + [extra_session], 2)
+print(centers[labels[-1]], "->", new_centers[new_labels[-1]])
+```
+
+The three original sessions in the higher-hours cluster stay together. Their reading hours sum to 19, so adding 10 hours moves the reading coordinate from 19/3 (6.33) to 29/4 (7.25). The solving coordinate moves from 19/3 to 25/4 (6.25). With the original memberships fixed, the new center moves one quarter of the way from the old center toward the added point.
+
+Next: compare a mean-based center with a representative session chosen from the data.
