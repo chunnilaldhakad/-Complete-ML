@@ -1,5 +1,6 @@
 """Choose representative study sessions using Euclidean distance in hours."""
 from math import dist
+from statistics import mean
 
 higher_hours = [(6, 6), (6, 7), (7, 6)]
 
@@ -10,3 +11,15 @@ def total_distance(candidate, points):
 
 for candidate in higher_hours:
     print("Candidate and total distance:", candidate, round(total_distance(candidate, higher_hours), 3))
+
+
+def medoid(points):
+    """Return the first observed point attaining the minimum total distance."""
+    return min(points, key=lambda candidate: total_distance(candidate, points))
+
+
+def centroid(points):
+    return tuple(map(mean, zip(*points)))
+
+
+print("Medoid and centroid:", medoid(higher_hours), centroid(higher_hours))
