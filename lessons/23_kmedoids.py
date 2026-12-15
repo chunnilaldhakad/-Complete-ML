@@ -1,4 +1,5 @@
 """Choose representative study sessions using Euclidean distance in hours."""
+from itertools import combinations
 from math import dist
 from statistics import mean
 
@@ -54,3 +55,7 @@ def assignment_cost(points, representatives):
 swapped_pair = (trial_pair[0], higher_hours[0])
 for pair in (trial_pair, swapped_pair):
     print("Representative pair and assignment cost:", pair, round(assignment_cost(sessions, pair), 3))
+
+# Six sessions have only 15 distinct pairs, so we can check every candidate.
+best_pair = min(combinations(sessions, 2), key=lambda pair: assignment_cost(sessions, pair))
+print("Optimal pair and cost:", best_pair, assignment_cost(sessions, best_pair))
