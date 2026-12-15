@@ -45,3 +45,12 @@ trial_pair = (sessions[0], sessions[1])
 print("Trial representatives:", trial_pair)
 for session in sessions:
     print(session, "belongs to", nearest(session, trial_pair))
+
+
+def assignment_cost(points, representatives):
+    return sum(dist(point, nearest(point, representatives)) for point in points)
+
+
+swapped_pair = (trial_pair[0], higher_hours[0])
+for pair in (trial_pair, swapped_pair):
+    print("Representative pair and assignment cost:", pair, round(assignment_cost(sessions, pair), 3))
