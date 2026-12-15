@@ -28,3 +28,8 @@ extended = higher_hours + [(10, 6)]
 for name, center in [("medoid", medoid), ("centroid", centroid)]:
     before, after = center(higher_hours), center(extended)
     print(f"{name}: {before} -> {after}; shift = {dist(before, after):.3f} hours")
+
+# Double the distance from a fixed center and compare the two loss contributions.
+for point in [(8, 6), (10, 6)]:
+    distance = dist(point, (6, 6))
+    print("Session, distance, squared distance:", point, distance, distance ** 2)
