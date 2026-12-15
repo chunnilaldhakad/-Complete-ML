@@ -188,4 +188,10 @@ print(centers[labels[-1]], "->", new_centers[new_labels[-1]])
 
 The three original sessions in the higher-hours cluster stay together. Their reading hours sum to 19, so adding 10 hours moves the reading coordinate from 19/3 (6.33) to 29/4 (7.25). The solving coordinate moves from 19/3 to 25/4 (6.25). With the original memberships fixed, the new center moves one quarter of the way from the old center toward the added point.
 
-Next: compare a mean-based center with a representative session chosen from the data.
+## Lesson 23: k-medoids and representative study sessions (steps 159–167)
+
+Run `python lessons/23_kmedoids.py`. A medoid is an observed session that minimizes the sum of distances to the sessions in its group. For this six-session dataset, you can check all 15 pairs to find the two representatives with the smallest total assignment distance.
+
+**Practice.** The fitted representatives are (1, 1) and (6, 6). For the held-out sessions (2, 2), (7, 7) and (10, 6), calculate the distance to the closer representative. The first two distances are both √2 hours. The third is 4 hours, even though the mean across the three is only about 2.28 hours. Which feature accounts for the entire distance in that third session?
+
+Next: start an end-to-end classical ML project by defining a prediction target, baseline and evaluation split.
