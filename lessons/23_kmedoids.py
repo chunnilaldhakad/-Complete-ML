@@ -33,3 +33,15 @@ for name, center in [("medoid", medoid), ("centroid", centroid)]:
 for point in [(8, 6), (10, 6)]:
     distance = dist(point, (6, 6))
     print("Session, distance, squared distance:", point, distance, distance ** 2)
+
+sessions = [(1, 1), (1, 2), (2, 1)] + higher_hours
+
+
+def nearest(point, representatives):
+    return min(representatives, key=lambda center: dist(point, center))
+
+
+trial_pair = (sessions[0], sessions[1])
+print("Trial representatives:", trial_pair)
+for session in sessions:
+    print(session, "belongs to", nearest(session, trial_pair))
