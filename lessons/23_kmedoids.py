@@ -23,3 +23,8 @@ def centroid(points):
 
 
 print("Medoid and centroid:", medoid(higher_hours), centroid(higher_hours))
+
+extended = higher_hours + [(10, 6)]
+for name, center in [("medoid", medoid), ("centroid", centroid)]:
+    before, after = center(higher_hours), center(extended)
+    print(f"{name}: {before} -> {after}; shift = {dist(before, after):.3f} hours")
