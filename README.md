@@ -194,4 +194,10 @@ Run `python lessons/23_kmedoids.py`. A medoid is an observed session that minimi
 
 **Practice.** The fitted representatives are (1, 1) and (6, 6). For the held-out sessions (2, 2), (7, 7) and (10, 6), calculate the distance to the closer representative. The first two distances are both √2 hours. The third is 4 hours, even though the mean across the three is only about 2.28 hours. Which feature accounts for the entire distance in that third session?
 
-Next: start an end-to-end classical ML project by defining a prediction target, baseline and evaluation split.
+## Lesson 24 · Forecast a weekly quiz score
+
+At the start of each Friday quiz, predict one learner's score in points out of 100. Each synthetic row represents one week. The learner's practice hours and number of completed exercises are known before the quiz. The quiz score becomes available after grading and serves as the target.
+
+**Exercise.** Could the number of wrong answers on Friday's quiz be a feature? It is only available after the prediction deadline and would leak information about the target. Last week's graded score would be available in time.
+
+Evaluate forecasts in chronological order. Use the earliest weeks to fit a constant baseline, compare later models on validation weeks using mean absolute error in score points, and reserve the final weeks for the chosen model.
