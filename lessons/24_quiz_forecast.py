@@ -1,4 +1,5 @@
 """Forecast a synthetic learner's Friday quiz score from pre-quiz practice."""
+from statistics import mean, median
 from typing import NamedTuple
 
 
@@ -20,3 +21,10 @@ weeks = [
 train, validation, test = weeks[:6], weeks[6:9], weeks[9:]
 for name, split in [("Train", train), ("Validation", validation), ("Test", test)]:
     print(f"{name}: weeks {split[0].number} through {split[-1].number}")
+
+# A training median minimizes absolute error among constant predictions.
+baseline = median(week.quiz_score for week in train)
+errors = [abs(week.quiz_score - baseline) for week in validation]
+print(f"Constant forecast: {baseline:g} points")
+print("Validation absolute errors:", errors)
+print(f"Validation MAE: {mean(errors):.2f} points")
