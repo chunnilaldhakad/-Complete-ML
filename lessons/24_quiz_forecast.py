@@ -1,0 +1,22 @@
+"""Forecast a synthetic learner's Friday quiz score from pre-quiz practice."""
+from typing import NamedTuple
+
+
+class Week(NamedTuple):
+    number: int
+    practice_hours: float
+    exercises: int
+    quiz_score: int
+
+
+weeks = [
+    Week(1, 2, 8, 58), Week(2, 4, 15, 71), Week(3, 3, 12, 65),
+    Week(4, 5, 18, 78), Week(5, 2, 10, 62), Week(6, 4, 16, 74),
+    Week(7, 3, 11, 66), Week(8, 5, 20, 82), Week(9, 2, 9, 60),
+    Week(10, 4, 17, 75), Week(11, 3, 14, 69), Week(12, 5, 19, 80),
+]
+
+# Future predictions can use only earlier graded weeks for fitting.
+train, validation, test = weeks[:6], weeks[6:9], weeks[9:]
+for name, split in [("Train", train), ("Validation", validation), ("Test", test)]:
+    print(f"{name}: weeks {split[0].number} through {split[-1].number}")
