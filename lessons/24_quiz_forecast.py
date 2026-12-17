@@ -1,5 +1,5 @@
 """Forecast a synthetic learner's Friday quiz score from pre-quiz practice."""
-from statistics import mean, median
+from statistics import linear_regression, mean, median
 from typing import NamedTuple
 
 
@@ -28,3 +28,17 @@ errors = [abs(week.quiz_score - baseline) for week in validation]
 print(f"Constant forecast: {baseline:g} points")
 print("Validation absolute errors:", errors)
 print(f"Validation MAE: {mean(errors):.2f} points")
+
+
+def fit_line(feature):
+    inputs = [getattr(week, feature) for week in train]
+    return linear_regression(inputs, [week.quiz_score for week in train])
+
+
+def forecast(line, value):
+    return line.intercept + line.slope * value
+
+
+hours_line = fit_line("practice_hours")
+print(f"Estimated points per additional practice hour: {hours_line.slope:.2f}")
+print(f"Forecast at three hours: {forecast(hours_line, 3):.2f}")
