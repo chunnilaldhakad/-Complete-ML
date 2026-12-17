@@ -69,3 +69,12 @@ def selected_forecast(practice_hours, exercises):
 
 
 print("Selected forecast rule:", selected)
+
+# Keep the selected rule and its training coefficients fixed for the final check.
+test_errors = []
+for week in test:
+    prediction = selected_forecast(week.practice_hours, week.exercises)
+    test_errors.append(abs(week.quiz_score - prediction))
+    print(f"Week {week.number}: predicted {prediction:.2f}, observed {week.quiz_score}")
+
+print(f"Held-out MAE: {mean(test_errors):.2f} score points")
