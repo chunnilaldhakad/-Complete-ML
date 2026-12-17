@@ -201,3 +201,7 @@ At the start of each Friday quiz, predict one learner's score in points out of 1
 **Exercise.** Could the number of wrong answers on Friday's quiz be a feature? It is only available after the prediction deadline and would leak information about the target. Last week's graded score would be available in time.
 
 Evaluate forecasts in chronological order. Use the earliest weeks to fit a constant baseline, compare later models on validation weeks using mean absolute error in score points, and reserve the final weeks for the chosen model.
+
+**Use the fitted forecast.** From the repository root run `python -i lessons/24_quiz_forecast.py`. The script compares the constant baseline, practice hours and exercise count on weeks 7–9, then evaluates the selected rule on weeks 10–12.
+
+For a new week with four practice hours and 16 completed exercises, enter `round(selected_forecast(practice_hours=4, exercises=16), 2)` before the learner takes the quiz. Record the forecast. Once the quiz is graded, compute the absolute difference in score points to monitor how the rule performs on later weeks.
