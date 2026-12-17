@@ -55,3 +55,17 @@ print(f"Hours model validation MAE: {validation_mae['practice_hours']:.2f}")
 exercise_line = fit_line("exercises")
 validation_mae["exercises"] = line_mae(exercise_line, "exercises", validation)
 print(f"Exercise model validation MAE: {validation_mae['exercises']:.2f}")
+
+# A tie favors the earlier entry, starting with the constant baseline.
+selected = min(validation_mae, key=validation_mae.get)
+lines = {"practice_hours": hours_line, "exercises": exercise_line}
+
+
+def selected_forecast(practice_hours, exercises):
+    if selected == "baseline":
+        return baseline
+    values = {"practice_hours": practice_hours, "exercises": exercises}
+    return forecast(lines[selected], values[selected])
+
+
+print("Selected forecast rule:", selected)
