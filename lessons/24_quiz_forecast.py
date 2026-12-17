@@ -42,3 +42,12 @@ def forecast(line, value):
 hours_line = fit_line("practice_hours")
 print(f"Estimated points per additional practice hour: {hours_line.slope:.2f}")
 print(f"Forecast at three hours: {forecast(hours_line, 3):.2f}")
+
+
+def line_mae(line, feature, rows):
+    return mean(abs(week.quiz_score - forecast(line, getattr(week, feature))) for week in rows)
+
+
+validation_mae = {"baseline": mean(errors),
+                  "practice_hours": line_mae(hours_line, "practice_hours", validation)}
+print(f"Hours model validation MAE: {validation_mae['practice_hours']:.2f}")
