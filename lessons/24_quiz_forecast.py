@@ -51,3 +51,7 @@ def line_mae(line, feature, rows):
 validation_mae = {"baseline": mean(errors),
                   "practice_hours": line_mae(hours_line, "practice_hours", validation)}
 print(f"Hours model validation MAE: {validation_mae['practice_hours']:.2f}")
+
+exercise_line = fit_line("exercises")
+validation_mae["exercises"] = line_mae(exercise_line, "exercises", validation)
+print(f"Exercise model validation MAE: {validation_mae['exercises']:.2f}")
