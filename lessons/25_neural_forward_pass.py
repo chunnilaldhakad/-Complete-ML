@@ -19,3 +19,11 @@ def hidden_activation(hours, exercises):
 for hours, exercises in [(2, 8), (4, 16)]:
     print(f"Inputs {(hours, exercises)}: weighted input {preactivation(hours, exercises):.2f}, "
           f"ReLU output {hidden_activation(hours, exercises):.2f}")
+
+
+def predict_score(hours, exercises):
+    # The linear output starts at 60 points and adds 20 per unit of activation.
+    return 60 + 20 * hidden_activation(hours, exercises)
+
+
+print("Illustrative quiz forecast:", predict_score(4, 16))
