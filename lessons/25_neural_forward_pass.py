@@ -10,3 +10,12 @@ def preactivation(hours, exercises):
 
 
 print("Weighted input for 4 hours and 16 exercises:", preactivation(4, 16))
+
+
+def hidden_activation(hours, exercises):
+    return max(0.0, preactivation(hours, exercises))
+
+
+for hours, exercises in [(2, 8), (4, 16)]:
+    print(f"Inputs {(hours, exercises)}: weighted input {preactivation(hours, exercises):.2f}, "
+          f"ReLU output {hidden_activation(hours, exercises):.2f}")
