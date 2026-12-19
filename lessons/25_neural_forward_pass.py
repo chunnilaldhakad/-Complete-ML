@@ -61,3 +61,8 @@ print(f"Central difference {numerical:.4f}, analytic gradient {gradient:.4f}")
 rate = 4.0
 updated_weight = initial_weight - rate * gradient
 print(f"After one step: weight={updated_weight:.2f}, loss={example_loss(updated_weight):.3f}")
+
+for trial_rate in (1, 16, 40):
+    trial_weight = initial_weight - trial_rate * gradient
+    print(f"Rate {trial_rate}: forecast={predict_score(*graded[:2], trial_weight):.2f}, "
+          f"loss={example_loss(trial_weight):.2f}")
