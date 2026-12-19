@@ -27,3 +27,13 @@ def predict_score(hours, exercises):
 
 
 print("Illustrative quiz forecast:", predict_score(4, 16))
+
+# Training week 6 from lesson 24: hours, exercises, observed score.
+graded = (4, 16, 74)
+
+
+def loss(predicted, observed):
+    return 0.5 * (predicted - observed) ** 2
+
+
+print("Initial half-squared loss:", loss(predict_score(*graded[:2]), graded[2]))
