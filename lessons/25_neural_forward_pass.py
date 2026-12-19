@@ -21,9 +21,9 @@ for hours, exercises in [(2, 8), (4, 16)]:
           f"ReLU output {hidden_activation(hours, exercises):.2f}")
 
 
-def predict_score(hours, exercises):
-    # The linear output starts at 60 points and adds 20 per unit of activation.
-    return 60 + 20 * hidden_activation(hours, exercises)
+def predict_score(hours, exercises, weight=20.0):
+    # The output weight gives the score increase per unit of activation.
+    return 60 + weight * hidden_activation(hours, exercises)
 
 
 print("Illustrative quiz forecast:", predict_score(4, 16))
@@ -37,3 +37,13 @@ def loss(predicted, observed):
 
 
 print("Initial half-squared loss:", loss(predict_score(*graded[:2]), graded[2]))
+
+
+def weight_gradient(hours, exercises, observed, weight):
+    residual = predict_score(hours, exercises, weight) - observed
+    return residual * hidden_activation(hours, exercises)
+
+
+initial_weight = 20.0
+gradient = weight_gradient(*graded, initial_weight)
+print("Loss slope with respect to output weight:", gradient)
