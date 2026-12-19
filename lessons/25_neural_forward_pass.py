@@ -81,3 +81,9 @@ print("Inactive example weight gradient:", weight_gradient(*inactive, initial_we
 bias_gradient = predict_score(*inactive[:2]) - inactive[2]
 new_bias = 60 - 0.5 * bias_gradient
 print("Inactive example after a bias step:", predict_score(*inactive[:2], bias=new_bias))
+
+# Restart from the original parameters and keep bias fixed in this experiment.
+batch = [graded, (5, 18, 78)]
+batch_gradient = sum(weight_gradient(*row, initial_weight) for row in batch) / len(batch)
+batch_weight = initial_weight - rate * batch_gradient
+print(f"Two-example gradient={batch_gradient:.3f}, updated weight={batch_weight:.3f}")
