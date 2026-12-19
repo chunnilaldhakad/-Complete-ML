@@ -87,3 +87,14 @@ batch = [graded, (5, 18, 78)]
 batch_gradient = sum(weight_gradient(*row, initial_weight) for row in batch) / len(batch)
 batch_weight = initial_weight - rate * batch_gradient
 print(f"Two-example gradient={batch_gradient:.3f}, updated weight={batch_weight:.3f}")
+
+
+def mean_loss(rows, weight):
+    return sum(loss(predict_score(hours, exercises, weight), observed)
+               for hours, exercises, observed in rows) / len(rows)
+
+
+validation_rows = [(3, 11, 66)]  # Week 7, excluded from the gradient calculation.
+for weight in (initial_weight, batch_weight):
+    print(f"Weight {weight:.3f}: batch loss={mean_loss(batch, weight):.3f}, "
+          f"validation loss={mean_loss(validation_rows, weight):.3f}")
