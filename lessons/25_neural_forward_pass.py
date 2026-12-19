@@ -21,9 +21,9 @@ for hours, exercises in [(2, 8), (4, 16)]:
           f"ReLU output {hidden_activation(hours, exercises):.2f}")
 
 
-def predict_score(hours, exercises, weight=20.0):
+def predict_score(hours, exercises, weight=20.0, bias=60.0):
     # The output weight gives the score increase per unit of activation.
-    return 60 + weight * hidden_activation(hours, exercises)
+    return bias + weight * hidden_activation(hours, exercises)
 
 
 print("Illustrative quiz forecast:", predict_score(4, 16))
@@ -76,3 +76,8 @@ for step in range(1, 6):
 inactive = (2, 8, 58)
 print("Inactive example loss:", loss(predict_score(*inactive[:2]), inactive[2]))
 print("Inactive example weight gradient:", weight_gradient(*inactive, initial_weight))
+
+# The derivative of the prediction with respect to bias is one.
+bias_gradient = predict_score(*inactive[:2]) - inactive[2]
+new_bias = 60 - 0.5 * bias_gradient
+print("Inactive example after a bias step:", predict_score(*inactive[:2], bias=new_bias))
