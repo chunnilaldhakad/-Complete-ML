@@ -47,3 +47,13 @@ def weight_gradient(hours, exercises, observed, weight):
 initial_weight = 20.0
 gradient = weight_gradient(*graded, initial_weight)
 print("Loss slope with respect to output weight:", gradient)
+
+
+def example_loss(weight):
+    hours, exercises, observed = graded
+    return loss(predict_score(hours, exercises, weight), observed)
+
+
+epsilon = 0.001
+numerical = (example_loss(initial_weight + epsilon) - example_loss(initial_weight - epsilon)) / (2 * epsilon)
+print(f"Central difference {numerical:.4f}, analytic gradient {gradient:.4f}")
