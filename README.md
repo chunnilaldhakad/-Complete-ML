@@ -212,4 +212,8 @@ Run `python lessons/25_neural_forward_pass.py`. This example takes the two pre-q
 
 **Exercise.** Keep practice time fixed at four hours. Before running the script interactively, predict the outputs for 4, 8 and 12 exercises. The hidden input reaches zero at 8 exercises. Below that threshold ReLU returns zero, so the forecast stays at 60. Above it, each additional exercise adds 20 × 0.5 / 16 = 0.625 score points. Check your answers with `[predict_score(4, n) for n in (4, 8, 12)]` after running `python -i lessons/25_neural_forward_pass.py`.
 
-Next, use a graded example to measure loss and update an output weight.
+**Training exercise (steps 181–191).** Run the lesson again to trace a gradient update using the grade from week 6. Its hidden activation is 0.25 and the initial prediction is 65 against an observed 74. With half-squared loss, the output-weight gradient is (65 − 74) × 0.25 = −2.25.
+
+What learning rate closes the nine-point gap in one step when only this weight changes? A rate of 16 adds 36 to the weight, raising the forecast by 36 × 0.25 = 9 points. In general, for one example with nonzero activation h and fixed bias, the residual after a step is the old residual times (1 − rate × h²). This explains why the same rate can behave differently on another example.
+
+Next, propagate the loss gradient into the hidden layer.
