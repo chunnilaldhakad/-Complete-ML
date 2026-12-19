@@ -71,3 +71,8 @@ trained_weight = initial_weight
 for step in range(1, 6):
     trained_weight -= rate * weight_gradient(*graded, trained_weight)
     print(f"Step {step}: training loss={example_loss(trained_weight):.3f}")
+
+# Week 1 has a negative hidden input. Its zero activation blocks this weight update.
+inactive = (2, 8, 58)
+print("Inactive example loss:", loss(predict_score(*inactive[:2]), inactive[2]))
+print("Inactive example weight gradient:", weight_gradient(*inactive, initial_weight))
