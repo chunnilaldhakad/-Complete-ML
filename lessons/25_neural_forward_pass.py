@@ -66,3 +66,8 @@ for trial_rate in (1, 16, 40):
     trial_weight = initial_weight - trial_rate * gradient
     print(f"Rate {trial_rate}: forecast={predict_score(*graded[:2], trial_weight):.2f}, "
           f"loss={example_loss(trial_weight):.2f}")
+
+trained_weight = initial_weight
+for step in range(1, 6):
+    trained_weight -= rate * weight_gradient(*graded, trained_weight)
+    print(f"Step {step}: training loss={example_loss(trained_weight):.3f}")
