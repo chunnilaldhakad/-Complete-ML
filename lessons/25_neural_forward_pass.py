@@ -57,3 +57,7 @@ def example_loss(weight):
 epsilon = 0.001
 numerical = (example_loss(initial_weight + epsilon) - example_loss(initial_weight - epsilon)) / (2 * epsilon)
 print(f"Central difference {numerical:.4f}, analytic gradient {gradient:.4f}")
+
+rate = 4.0
+updated_weight = initial_weight - rate * gradient
+print(f"After one step: weight={updated_weight:.2f}, loss={example_loss(updated_weight):.3f}")
