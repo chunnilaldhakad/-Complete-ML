@@ -216,4 +216,21 @@ Run `python lessons/25_neural_forward_pass.py`. This example takes the two pre-q
 
 What learning rate closes the nine-point gap in one step when only this weight changes? A rate of 16 adds 36 to the weight, raising the forecast by 36 × 0.25 = 9 points. In general, for one example with nonzero activation h and fixed bias, the residual after a step is the old residual times (1 − rate × h²). This explains why the same rate can behave differently on another example.
 
-Next, propagate the loss gradient into the hidden layer.
+**Hidden-layer exercise (steps 192–194).** For the five-hour, 18-exercise week, run `python -i lessons/25_neural_forward_pass.py`. Trace the gradient through ReLU to the two incoming weights. The scaled inputs are 1.25 and 1.125, so a small change in the hours weight has the larger effect on this week's loss.
+
+Check the gradient for the hours weight numerically. Adding `shift` to that weight adds `shift * (hours / 4)` to the hidden preactivation. Keep every other parameter fixed.
+
+```python
+hours, exercises, observed = practice_week
+z = preactivation(hours, exercises)
+def shifted_loss(shift):
+    activation = max(0.0, z + shift * (hours / 4))
+    return loss(60 + initial_weight * activation, observed)
+
+step = 0.0001
+print((shifted_loss(step) - shifted_loss(-step)) / (2 * step))
+```
+
+The result should be close to −231.25. Both perturbations keep this neuron active. At the ReLU threshold a central difference crosses two regions with different slopes.
+
+Next, update the hidden weights and output weight together using one forward pass.
