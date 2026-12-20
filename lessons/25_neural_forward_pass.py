@@ -110,3 +110,14 @@ def hidden_input_gradient(hours, exercises, observed, output_weight):
 
 for row in (graded, inactive):
     print("Gradient entering hidden preactivation:", hidden_input_gradient(*row, initial_weight))
+
+
+def hidden_parameter_gradients(hours, exercises, observed, output_weight):
+    delta = hidden_input_gradient(hours, exercises, observed, output_weight)
+    return delta * (hours / 4), delta * (exercises / 16), delta
+
+
+# Use unequal scaled inputs so the two incoming weights receive different gradients.
+practice_week = (5, 18, 78)
+print("Gradients for hours weight, exercises weight and hidden bias:",
+      hidden_parameter_gradients(*practice_week, initial_weight))
