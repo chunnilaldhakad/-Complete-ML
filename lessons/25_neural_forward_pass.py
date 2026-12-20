@@ -98,3 +98,15 @@ validation_rows = [(3, 11, 66)]  # Week 7, excluded from the gradient calculatio
 for weight in (initial_weight, batch_weight):
     print(f"Weight {weight:.3f}: batch loss={mean_loss(batch, weight):.3f}, "
           f"validation loss={mean_loss(validation_rows, weight):.3f}")
+
+
+def hidden_input_gradient(hours, exercises, observed, output_weight):
+    """Differentiate half-squared loss with respect to the input of ReLU."""
+    residual = predict_score(hours, exercises, output_weight) - observed
+    # Use the conventional zero slope at the ReLU kink.
+    relu_slope = float(preactivation(hours, exercises) > 0)
+    return residual * output_weight * relu_slope
+
+
+for row in (graded, inactive):
+    print("Gradient entering hidden preactivation:", hidden_input_gradient(*row, initial_weight))
