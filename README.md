@@ -233,4 +233,29 @@ print((shifted_loss(step) - shifted_loss(-step)) / (2 * step))
 
 The result should be close to −231.25. Both perturbations keep this neuron active. At the ReLU threshold a central difference crosses two regions with different slopes.
 
-Next, update the hidden weights and output weight together using one forward pass.
+**Step 195 · Update both layers from one forward pass.** Run `python -i lessons/25_neural_forward_pass.py`, then try the example below. Cache the original activation and prediction so every gradient describes the same network. Keep the two biases fixed to isolate the effect of changing the three weights.
+
+```python
+hours, exercises, observed = practice_week
+x_hours, x_exercises = hours / 4, exercises / 16
+z = preactivation(hours, exercises)
+h = max(0.0, z)
+prediction = 60 + initial_weight * h
+residual = prediction - observed
+
+# Cache both derivatives before changing either layer.
+output_grad = residual * h
+delta = residual * initial_weight * float(z > 0)
+rate = 0.0005
+hours_weight = 0.5 - rate * delta * x_hours
+exercises_weight = 0.5 - rate * delta * x_exercises
+output_weight = initial_weight - rate * output_grad
+
+new_z = hours_weight * x_hours + exercises_weight * x_exercises - 0.75
+new_prediction = 60 + output_weight * max(0.0, new_z)
+print(round(loss(prediction, observed), 2), round(loss(new_prediction, observed), 2))
+```
+
+The output-weight gradient uses the original activation. The hidden gradients use the original output weight. Compare the two losses to see how the simultaneous step changes the fit on this training week.
+
+Next, repeat this update across several training weeks.
