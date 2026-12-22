@@ -53,3 +53,10 @@ def mean_loss(weights, rows):
 
 print("Mean training loss before and after one epoch:",
       mean_loss(initial, train), mean_loss(one_epoch, train))
+
+# Epoch zero is the untrained network. Each immutable snapshot can be evaluated later.
+history = [initial]
+for epoch in range(1, 31):
+    history.append(train_epoch(history[-1], train))
+    if epoch in (1, 5, 10, 30):
+        print(f"Epoch {epoch}: training loss {mean_loss(history[-1], train):.3f}")
