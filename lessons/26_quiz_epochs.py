@@ -68,3 +68,7 @@ print("One-epoch loss in reverse order:", mean_loss(reverse_epoch, train))
 validation = [(3, 11, 66), (5, 20, 82), (2, 9, 60)]
 validation_losses = [mean_loss(weights, validation) for weights in history]
 print("Validation loss at epochs 0 and 30:", validation_losses[0], validation_losses[-1])
+
+best_epoch = min(range(len(history)), key=validation_losses.__getitem__)
+selected = history[best_epoch]
+print(f"Selected epoch {best_epoch}: validation loss {validation_losses[best_epoch]:.3f}")
