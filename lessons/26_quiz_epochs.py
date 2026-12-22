@@ -72,3 +72,11 @@ print("Validation loss at epochs 0 and 30:", validation_losses[0], validation_lo
 best_epoch = min(range(len(history)), key=validation_losses.__getitem__)
 selected = history[best_epoch]
 print(f"Selected epoch {best_epoch}: validation loss {validation_losses[best_epoch]:.3f}")
+
+test = [(4, 17, 75), (3, 14, 69), (5, 19, 80)]
+absolute_errors = []
+for hours, exercises, score in test:
+    _, prediction = forward(selected, hours, exercises)
+    absolute_errors.append(abs(prediction - score))
+    print(f"Held-out quiz: forecast {prediction:.2f}, observed {score}")
+print(f"Test MAE: {sum(absolute_errors) / len(test):.2f} points")
