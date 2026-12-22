@@ -31,3 +31,16 @@ def update(weights, row, rate=0.0005):
 after_one = update(initial, (5, 18, 78))
 after_two = update(after_one, (4, 16, 74))
 print("Weights after two successive examples:", after_two)
+
+train = [(2, 8, 58), (4, 15, 71), (3, 12, 65),
+         (5, 18, 78), (2, 10, 62), (4, 16, 74)]
+
+
+def train_epoch(weights, rows):
+    for row in rows:
+        weights = update(weights, row)
+    return weights
+
+
+one_epoch = train_epoch(initial, train)
+print("Weights after one pass over the training set:", one_epoch)
