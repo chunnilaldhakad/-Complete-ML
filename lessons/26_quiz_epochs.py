@@ -60,3 +60,7 @@ for epoch in range(1, 31):
     history.append(train_epoch(history[-1], train))
     if epoch in (1, 5, 10, 30):
         print(f"Epoch {epoch}: training loss {mean_loss(history[-1], train):.3f}")
+
+reverse_epoch = train_epoch(initial, reversed(train))
+print("One-epoch loss in reverse order:", mean_loss(reverse_epoch, train))
+# Later examples see weights already changed by earlier examples.
