@@ -64,3 +64,7 @@ for epoch in range(1, 31):
 reverse_epoch = train_epoch(initial, reversed(train))
 print("One-epoch loss in reverse order:", mean_loss(reverse_epoch, train))
 # Later examples see weights already changed by earlier examples.
+
+validation = [(3, 11, 66), (5, 20, 82), (2, 9, 60)]
+validation_losses = [mean_loss(weights, validation) for weights in history]
+print("Validation loss at epochs 0 and 30:", validation_losses[0], validation_losses[-1])
