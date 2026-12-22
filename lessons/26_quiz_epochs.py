@@ -44,3 +44,12 @@ def train_epoch(weights, rows):
 
 one_epoch = train_epoch(initial, train)
 print("Weights after one pass over the training set:", one_epoch)
+
+
+def mean_loss(weights, rows):
+    errors = [forward(weights, hours, exercises)[1] - score for hours, exercises, score in rows]
+    return sum(error ** 2 for error in errors) / (2 * len(rows))
+
+
+print("Mean training loss before and after one epoch:",
+      mean_loss(initial, train), mean_loss(one_epoch, train))
