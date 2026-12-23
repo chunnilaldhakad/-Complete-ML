@@ -11,8 +11,8 @@ class Weights(NamedTuple):
 initial = Weights(0.5, 0.5, 20.0)
 
 
-def forward(weights, hours, exercises):
-    z = weights.hours * (hours / 4) + weights.exercises * (exercises / 16) - 0.75
+def forward(weights, hours, exercises, hidden_bias=-0.75):
+    z = weights.hours * (hours / 4) + weights.exercises * (exercises / 16) + hidden_bias
     hidden = max(0.0, z)
     return hidden, 60 + weights.output * hidden
 
@@ -80,3 +80,8 @@ for hours, exercises, score in test:
     absolute_errors.append(abs(prediction - score))
     print(f"Held-out quiz: forecast {prediction:.2f}, observed {score}")
 print(f"Test MAE: {sum(absolute_errors) / len(test):.2f} points")
+
+# A more negative bias moves the activation threshold to higher exercise counts.
+for bias in (-0.75, -1.0):
+    activation, score = forward(initial, 4, 12, hidden_bias=bias)
+    print(f"Hidden bias {bias}: activation {activation:.3f}, score {score:.2f}")
