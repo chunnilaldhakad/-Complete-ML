@@ -258,10 +258,14 @@ print(round(loss(prediction, observed), 2), round(loss(new_prediction, observed)
 
 The output-weight gradient uses the original activation. The hidden gradients use the original output weight. Compare the two losses to see how the simultaneous step changes the fit on this training week.
 
-## Lesson 26 · Train across weeks and select an epoch (steps 196–204)
+## Lesson 26 · Train across weeks and select an epoch (steps 196–207)
 
 Run `python -i lessons/26_quiz_epochs.py`. Training cycles through the first six synthetic weeks. The next three select an epoch, and the last three measure its forecast error in quiz-score points.
 
 **Exercise.** For week 3, compare `forward(initial, 3, 12)` with `forward(one_epoch, 3, 12)`. Initially its hidden input is exactly zero and the update rule gives that week a zero gradient. Why can its prediction still change? Active weeks update the same two incoming weights, which can move week 3 across the ReLU threshold. The returned pair gives the activation and predicted score.
 
-Next, compare the effects of changing the hidden bias and adding a second hidden neuron.
+**Exercise · Where does the slope change?** Hold practice time at four hours. The first ReLU becomes positive above eight exercises, and the second above sixteen. Predict how much the two-unit forecast rises from 8 to 16 exercises and from 16 to 24, then check with `[two_unit_score(4, n) for n in (8, 16, 24)]`.
+
+The first eight extra exercises add 5 score points. The next eight add 2.5 because both units are active: their output weights sum to 20 − 10, and each activation rises by 1/32 per extra exercise. These hand-picked weights illustrate a change in slope.
+
+Next, learn output weights for two hidden units from the training weeks.
