@@ -85,3 +85,14 @@ print(f"Test MAE: {sum(absolute_errors) / len(test):.2f} points")
 for bias in (-0.75, -1.0):
     activation, score = forward(initial, 4, 12, hidden_bias=bias)
     print(f"Hidden bias {bias}: activation {activation:.3f}, score {score:.2f}")
+
+
+def two_unit_score(hours, exercises):
+    # Keep the first unit and add a later threshold with a negative output weight.
+    _, first_score = forward(initial, hours, exercises)
+    later_activation, _ = forward(initial, hours, exercises, hidden_bias=-1.0)
+    return first_score - 10 * later_activation
+
+
+for exercises in (8, 16, 24):
+    print(f"Four hours, {exercises} exercises: two-unit score {two_unit_score(4, exercises):.2f}")
