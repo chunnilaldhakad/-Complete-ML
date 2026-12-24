@@ -87,12 +87,19 @@ for bias in (-0.75, -1.0):
     print(f"Hidden bias {bias}: activation {activation:.3f}, score {score:.2f}")
 
 
-def two_unit_score(hours, exercises):
-    # Keep the first unit and add a later threshold with a negative output weight.
-    _, first_score = forward(initial, hours, exercises)
-    later_activation, _ = forward(initial, hours, exercises, hidden_bias=-1.0)
-    return first_score - 10 * later_activation
+def hidden_features(hours, exercises):
+    early, _ = forward(initial, hours, exercises)
+    late, _ = forward(initial, hours, exercises, hidden_bias=-1.0)
+    return early, late
+
+
+def two_unit_score(hours, exercises, outputs=(20.0, -10.0)):
+    early, late = hidden_features(hours, exercises)
+    return 60 + outputs[0] * early + outputs[1] * late
 
 
 for exercises in (8, 16, 24):
     print(f"Four hours, {exercises} exercises: two-unit score {two_unit_score(4, exercises):.2f}")
+
+for hours, exercises, score in train:
+    print("Hidden features and target:", hidden_features(hours, exercises), score)
