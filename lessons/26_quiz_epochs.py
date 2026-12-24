@@ -124,3 +124,15 @@ def output_step(rows, outputs, rate):
 
 
 print("Output weights after one full-batch step:", output_step(train, starting_outputs, 1.0))
+
+
+def output_loss(rows, outputs):
+    errors = [two_unit_score(h, n, outputs) - score for h, n, score in rows]
+    return sum(error ** 2 for error in errors) / (2 * len(rows))
+
+
+learned_outputs = starting_outputs
+for _ in range(100):
+    learned_outputs = output_step(train, learned_outputs, rate=1.0)
+print("Training loss before and after fitting:",
+      output_loss(train, starting_outputs), output_loss(train, learned_outputs))
