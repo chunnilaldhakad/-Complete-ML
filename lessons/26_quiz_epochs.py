@@ -114,3 +114,13 @@ def output_gradients(row, outputs):
 
 starting_outputs = (20.0, -10.0)
 print("Week 4 output gradients:", output_gradients(train[3], starting_outputs))
+
+
+def output_step(rows, outputs, rate):
+    gradients = [output_gradients(row, outputs) for row in rows]
+    early_sum, late_sum = map(sum, zip(*gradients))
+    return (outputs[0] - rate * early_sum / len(rows),
+            outputs[1] - rate * late_sum / len(rows))
+
+
+print("Output weights after one full-batch step:", output_step(train, starting_outputs, 1.0))
