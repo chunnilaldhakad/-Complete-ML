@@ -258,7 +258,7 @@ print(round(loss(prediction, observed), 2), round(loss(new_prediction, observed)
 
 The output-weight gradient uses the original activation. The hidden gradients use the original output weight. Compare the two losses to see how the simultaneous step changes the fit on this training week.
 
-## Lesson 26 · Train across weeks and select an epoch (steps 196–207)
+## Lesson 26 · Train across weeks and select an epoch (steps 196–213)
 
 Run `python -i lessons/26_quiz_epochs.py`. Training cycles through the first six synthetic weeks. The next three select an epoch, and the last three measure its forecast error in quiz-score points.
 
@@ -268,4 +268,6 @@ Run `python -i lessons/26_quiz_epochs.py`. Training cycles through the first six
 
 The first eight extra exercises add 5 score points. The next eight add 2.5 because both units are active: their output weights sum to 20 − 10, and each activation rises by 1/32 per extra exercise. These hand-picked weights illustrate a change in slope.
 
-Next, learn output weights for two hidden units from the training weeks.
+**Exercise · Which weeks teach the second output weight?** Run `python -i lessons/26_quiz_epochs.py` and inspect `[hidden_features(h, n)[1] for h, n, _ in train]`. Only week 4 activates the later unit. Its activation is 0.1875, so its residual contributes 0.1875 times that residual to the gradient for the second coefficient. The batch update divides this contribution by six, the number of training weeks. Explain why collecting examples above the second threshold would give this coefficient more training signal.
+
+Next, compare fixed hidden features with learning the hidden weights of both neurons.
