@@ -103,3 +103,14 @@ for exercises in (8, 16, 24):
 
 for hours, exercises, score in train:
     print("Hidden features and target:", hidden_features(hours, exercises), score)
+
+
+def output_gradients(row, outputs):
+    hours, exercises, observed = row
+    residual = two_unit_score(hours, exercises, outputs) - observed
+    early, late = hidden_features(hours, exercises)
+    return residual * early, residual * late
+
+
+starting_outputs = (20.0, -10.0)
+print("Week 4 output gradients:", output_gradients(train[3], starting_outputs))
