@@ -136,3 +136,6 @@ for _ in range(100):
     learned_outputs = output_step(train, learned_outputs, rate=1.0)
 print("Training loss before and after fitting:",
       output_loss(train, starting_outputs), output_loss(train, learned_outputs))
+
+for name, outputs in [("Hand-picked", starting_outputs), ("Fitted", learned_outputs)]:
+    print(f"{name} validation loss: {output_loss(validation, outputs):.3f}")
