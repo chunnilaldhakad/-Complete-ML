@@ -144,3 +144,17 @@ for name, outputs in [("Hand-picked", starting_outputs), ("Fitted", learned_outp
 changed_units = (initial, initial._replace(exercises=0.75))
 print("Week 4 activations before and after changing one incoming weight:",
       hidden_features(5, 18), hidden_features(5, 18, changed_units))
+
+
+def incoming_gradients(row, outputs, units):
+    hours, exercises, observed = row
+    activations = hidden_features(hours, exercises, units)
+    residual = two_unit_score(hours, exercises, outputs, units) - observed
+    gradients = []
+    for activation, coefficient in zip(activations, outputs, strict=True):
+        delta = residual * coefficient if activation > 0 else 0.0
+        gradients.append((delta * hours / 4, delta * exercises / 16))
+    return gradients
+
+
+print("Week 4 incoming gradients:", incoming_gradients(train[3], starting_outputs, (initial, initial)))
