@@ -258,7 +258,7 @@ print(round(loss(prediction, observed), 2), round(loss(new_prediction, observed)
 
 The output-weight gradient uses the original activation. The hidden gradients use the original output weight. Compare the two losses to see how the simultaneous step changes the fit on this training week.
 
-## Lesson 26 · Train across weeks and select an epoch (steps 196–213)
+## Lesson 26 · Train across weeks and select an epoch (steps 196–217)
 
 Run `python -i lessons/26_quiz_epochs.py`. Training cycles through the first six synthetic weeks. The next three select an epoch, and the last three measure its forecast error in quiz-score points.
 
@@ -270,4 +270,6 @@ The first eight extra exercises add 5 score points. The next eight add 2.5 becau
 
 **Exercise · Which weeks teach the second output weight?** Run `python -i lessons/26_quiz_epochs.py` and inspect `[hidden_features(h, n)[1] for h, n, _ in train]`. Only week 4 activates the later unit. Its activation is 0.1875, so its residual contributes 0.1875 times that residual to the gradient for the second coefficient. The batch update divides this contribution by six, the number of training weeks. Explain why collecting examples above the second threshold would give this coefficient more training signal.
 
-Next, compare fixed hidden features with learning the hidden weights of both neurons.
+**Exercise · Why do the two units move in opposite directions?** Run `python -i lessons/26_quiz_epochs.py`. For week 4, inspect `incoming_gradients(train[3], starting_outputs, (initial, initial))`. Both units are active and the score is underpredicted. The early unit contributes positively to the forecast and the late unit contributes negatively. Predict the sign of each hours-weight update before inspecting the gradients. Gradient descent increases the early hours weight and decreases the late one, so both changes raise this forecast.
+
+The final experiment fixes the fitted output coefficients, adjusts the incoming weights using training weeks only, then compares the two versions on the same three validation weeks. Next, check how initialization affects the two neurons.
