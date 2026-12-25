@@ -87,14 +87,14 @@ for bias in (-0.75, -1.0):
     print(f"Hidden bias {bias}: activation {activation:.3f}, score {score:.2f}")
 
 
-def hidden_features(hours, exercises):
-    early, _ = forward(initial, hours, exercises)
-    late, _ = forward(initial, hours, exercises, hidden_bias=-1.0)
+def hidden_features(hours, exercises, units=(initial, initial)):
+    early, _ = forward(units[0], hours, exercises)
+    late, _ = forward(units[1], hours, exercises, hidden_bias=-1.0)
     return early, late
 
 
-def two_unit_score(hours, exercises, outputs=(20.0, -10.0)):
-    early, late = hidden_features(hours, exercises)
+def two_unit_score(hours, exercises, outputs=(20.0, -10.0), units=(initial, initial)):
+    early, late = hidden_features(hours, exercises, units)
     return 60 + outputs[0] * early + outputs[1] * late
 
 
@@ -139,3 +139,8 @@ print("Training loss before and after fitting:",
 
 for name, outputs in [("Hand-picked", starting_outputs), ("Fitted", learned_outputs)]:
     print(f"{name} validation loss: {output_loss(validation, outputs):.3f}")
+
+# Increase only the later neuron's sensitivity to exercise count.
+changed_units = (initial, initial._replace(exercises=0.75))
+print("Week 4 activations before and after changing one incoming weight:",
+      hidden_features(5, 18), hidden_features(5, 18, changed_units))
