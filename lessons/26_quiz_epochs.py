@@ -158,3 +158,18 @@ def incoming_gradients(row, outputs, units):
 
 
 print("Week 4 incoming gradients:", incoming_gradients(train[3], starting_outputs, (initial, initial)))
+
+
+# Start from yesterday's fitted output coefficients and hold them fixed.
+tuned_units = (initial, initial)
+for _ in range(10):
+    for row in train:
+        gradients = incoming_gradients(row, learned_outputs, tuned_units)
+        tuned_units = tuple(
+            unit._replace(hours=unit.hours - 0.0001 * dh, exercises=unit.exercises - 0.0001 * de)
+            for unit, (dh, de) in zip(tuned_units, gradients, strict=True)
+        )
+
+for name, units in [("Fixed features", (initial, initial)), ("Tuned features", tuned_units)]:
+    errors = [two_unit_score(h, n, learned_outputs, units) - score for h, n, score in validation]
+    print(f"{name} validation MAE: {sum(map(abs, errors)) / len(errors):.3f} points")
