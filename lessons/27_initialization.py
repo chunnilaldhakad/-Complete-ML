@@ -69,3 +69,15 @@ for scale in (0.1, 1.0, 5.0):
     units = initialize(2, scale)
     print(f"Scale {scale}: week 4 activations {[activation(u, 5, 18) for u in units]}")
 # At zero bias, multiplying every input weight by a positive scale rescales ReLU output.
+
+
+def train_network(units, epochs=10, rate=0.0005):
+    for _ in range(epochs):
+        for row in train:
+            slopes = gradients(units, row)
+            units = tuple(Unit(*(value - rate * slope for value, slope in zip(u, g, strict=True)))
+                          for u, g in zip(units, slopes, strict=True))
+    return units
+
+
+print("Twin units after ten epochs:", train_network(twins))
