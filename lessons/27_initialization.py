@@ -49,3 +49,8 @@ def active_count(u, rows):
 
 silent = unit._replace(bias=-2)
 print("Active weeks for original and silent units:", [active_count(u, train) for u in (unit, silent)])
+
+pair = (unit, silent)
+silent_gradients = [gradients(pair, row)[1] for row in train]
+print("Silent unit gradients over six weeks:", set(silent_gradients))
+# Both the ReLU slope and the hidden activation are zero on every training week.
