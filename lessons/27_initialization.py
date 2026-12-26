@@ -1,5 +1,6 @@
 """Explore initialization in the two-ReLU quiz network from lesson 26."""
 from random import Random
+from statistics import median
 from typing import NamedTuple
 
 
@@ -96,3 +97,7 @@ for seed in range(5):
     trials.append(validation_mae(end))
     print(f"Seed {seed}: active weeks {[active_count(u, train) for u in start]}, "
           f"validation MAE {trials[-1]:.3f}")
+
+print(f"Five-seed validation MAE: median {median(trials):.3f}, "
+      f"range {min(trials):.3f} to {max(trials):.3f} points")
+# All runs use the same synthetic data, example order, update rate and epoch count.
