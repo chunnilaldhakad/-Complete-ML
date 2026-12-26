@@ -272,4 +272,12 @@ The first eight extra exercises add 5 score points. The next eight add 2.5 becau
 
 **Exercise · Why do the two units move in opposite directions?** Run `python -i lessons/26_quiz_epochs.py`. For week 4, inspect `incoming_gradients(train[3], starting_outputs, (initial, initial))`. Both units are active and the score is underpredicted. The early unit contributes positively to the forecast and the late unit contributes negatively. Predict the sign of each hours-weight update before inspecting the gradients. Gradient descent increases the early hours weight and decreases the late one, so both changes raise this forecast.
 
-The final experiment fixes the fitted output coefficients, adjusts the incoming weights using training weeks only, then compares the two versions on the same three validation weeks. Next, check how initialization affects the two neurons.
+The final experiment fixes the fitted output coefficients, adjusts the incoming weights using training weeks only, then compares the two versions on the same three validation weeks. 
+
+## Lesson 27 · Neural-network initialization (steps 218–228)
+
+Run `python -i lessons/27_initialization.py`. Compare the two activation counts printed for each seed with its error on the three validation weeks.
+
+**Exercise.** Inspect `initialize(4)`. Both neurons start with negative incoming weights and zero bias. All training inputs are positive, so every hidden activation is zero. Trace one update, then check whether `train_network(initialize(4)) == initialize(4)`. With the output bias fixed at 60, the forecast stays at 60 on the three validation examples. Use their scores (66, 82 and 60) to calculate that run's mean absolute error by hand.
+
+Next, investigate how a leaky ReLU changes the gradient on the negative side.
