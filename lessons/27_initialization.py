@@ -1,4 +1,5 @@
 """Explore initialization in the two-ReLU quiz network from lesson 26."""
+from random import Random
 from typing import NamedTuple
 
 
@@ -54,3 +55,12 @@ pair = (unit, silent)
 silent_gradients = [gradients(pair, row)[1] for row in train]
 print("Silent unit gradients over six weeks:", set(silent_gradients))
 # Both the ReLU slope and the hidden activation are zero on every training week.
+
+
+def initialize(seed, scale=1.0):
+    rng = Random(seed)
+    return tuple(Unit(rng.uniform(-scale, scale), rng.uniform(-scale, scale), 0, 10)
+                 for _ in range(2))
+
+
+print("Seed 7 starting units:", initialize(7))
