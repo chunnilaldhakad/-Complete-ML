@@ -81,3 +81,18 @@ def train_network(units, epochs=10, rate=0.0005):
 
 
 print("Twin units after ten epochs:", train_network(twins))
+
+validation = [(3, 11, 66), (5, 20, 82), (2, 9, 60)]
+
+
+def validation_mae(units):
+    return sum(abs(predict(units, h, n) - y) for h, n, y in validation) / len(validation)
+
+
+trials = []
+for seed in range(5):
+    start = initialize(seed)
+    end = train_network(start)
+    trials.append(validation_mae(end))
+    print(f"Seed {seed}: active weeks {[active_count(u, train) for u in start]}, "
+          f"validation MAE {trials[-1]:.3f}")
