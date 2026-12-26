@@ -64,3 +64,8 @@ def initialize(seed, scale=1.0):
 
 
 print("Seed 7 starting units:", initialize(7))
+
+for scale in (0.1, 1.0, 5.0):
+    units = initialize(2, scale)
+    print(f"Scale {scale}: week 4 activations {[activation(u, 5, 18) for u in units]}")
+# At zero bias, multiplying every input weight by a positive scale rescales ReLU output.
