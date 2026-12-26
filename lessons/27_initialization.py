@@ -41,3 +41,11 @@ print("Twin gradients on week 4:", gradients(twins, train[3]))
 opposites = (unit, unit._replace(output=-10))
 print("Same hidden activation, opposite hidden-bias gradients:",
       [g.bias for g in gradients(opposites, train[3])])
+
+
+def active_count(u, rows):
+    return sum(activation(u, h, n) > 0 for h, n, _ in rows)
+
+
+silent = unit._replace(bias=-2)
+print("Active weeks for original and silent units:", [active_count(u, train) for u in (unit, silent)])
