@@ -23,3 +23,17 @@ twins = (unit, unit)
 # Two identical features weighted by 10 equal one feature weighted by 20.
 print("Two twins and one equivalent unit:", predict(twins, 5, 18),
       predict([unit._replace(output=20)], 5, 18))
+
+
+def gradients(units, row):
+    hours, exercises, observed = row
+    residual = predict(units, hours, exercises) - observed
+    result = []
+    for u in units:
+        h = activation(u, hours, exercises)
+        delta = residual * u.output if h > 0 else 0.0
+        result.append(Unit(delta * hours / 4, delta * exercises / 16, delta, residual * h))
+    return result
+
+
+print("Twin gradients on week 4:", gradients(twins, train[3]))
