@@ -274,10 +274,30 @@ The first eight extra exercises add 5 score points. The next eight add 2.5 becau
 
 The final experiment fixes the fitted output coefficients, adjusts the incoming weights using training weeks only, then compares the two versions on the same three validation weeks. 
 
-## Lesson 27 · Neural-network initialization (steps 218–228)
+## Lesson 27 · Neural-network initialization (steps 218–229)
 
 Run `python -i lessons/27_initialization.py`. Compare the two activation counts printed for each seed with its error on the three validation weeks.
 
 **Exercise.** Inspect `initialize(4)`. Both neurons start with negative incoming weights and zero bias. All training inputs are positive, so every hidden activation is zero. Trace one update, then check whether `train_network(initialize(4)) == initialize(4)`. With the output bias fixed at 60, the forecast stays at 60 on the three validation examples. Use their scores (66, 82 and 60) to calculate that run's mean absolute error by hand.
 
-Next, investigate how a leaky ReLU changes the gradient on the negative side.
+**Exercise · Can a neuron learn while its input is negative?** Isolate one quiz-score neuron with preactivation `z = -2`, output weight 10 and output bias 60. The observed score is 66. Predict what happens to the loss if you increase `z` slightly. Try ordinary ReLU first, then give the negative side a slope of 0.1.
+
+```python
+from math import isclose
+
+def loss(z, slope):
+    hidden = z if z >= 0 else slope * z
+    prediction = 60 + 10 * hidden
+    return 0.5 * (prediction - 66) ** 2
+
+z = -2.0
+epsilon = 1e-5
+for slope in (0.0, 0.1):
+    residual = (60 + 10 * slope * z) - 66
+    gradient = residual * 10 * slope
+    measured = (loss(z + epsilon, slope) - loss(z - epsilon, slope)) / (2 * epsilon)
+    assert isclose(gradient, measured, abs_tol=1e-7)
+    print(slope, gradient)
+```
+
+Ordinary ReLU gives a zero gradient here. With leaky ReLU the prediction is 58, so the residual is −8. Multiplying by the output weight (10) and the negative-side slope (0.1) gives a gradient of −8 with respect to `z`. A small gradient-descent step therefore increases `z` and moves the prediction toward 66. The assertion checks this derivative by evaluating the loss on either side of −2.
