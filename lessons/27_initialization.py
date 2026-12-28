@@ -32,13 +32,15 @@ print("Two twins and one equivalent unit:", predict(twins, 5, 18),
       predict([unit._replace(output=20)], 5, 18))
 
 
-def gradients(units, row):
+def gradients(units, row, negative_slope=0.0):
     hours, exercises, observed = row
-    residual = predict(units, hours, exercises) - observed
+    residual = predict(units, hours, exercises, negative_slope) - observed
     result = []
     for u in units:
-        h = activation(u, hours, exercises)
-        delta = residual * u.output if h > 0 else 0.0
+        h = activation(u, hours, exercises, negative_slope)
+        # At the kink we choose the left derivative.
+        local_slope = 1.0 if preactivation(u, hours, exercises) > 0 else negative_slope
+        delta = residual * u.output * local_slope
         result.append(Unit(delta * hours / 4, delta * exercises / 16, delta, residual * h))
     return result
 
@@ -110,3 +112,7 @@ print(f"Five-seed validation MAE: median {median(trials):.3f}, "
 # A negative hidden value can now contribute to the forecast.
 print("Week 4, silent unit alone (ReLU and leaky ReLU):",
       [predict([silent], 5, 18, slope) for slope in (0.0, 0.1)])
+
+# Even below zero, the hidden bias and output weight now both receive a gradient.
+print("Week 4, silent unit gradients (leaky ReLU):",
+      gradients([silent], train[3], negative_slope=0.1)[0])
