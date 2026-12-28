@@ -79,10 +79,10 @@ for scale in (0.1, 1.0, 5.0):
 # At zero bias, multiplying every input weight by a positive scale rescales ReLU output.
 
 
-def train_network(units, epochs=10, rate=0.0005):
+def train_network(units, epochs=10, rate=0.0005, negative_slope=0.0):
     for _ in range(epochs):
         for row in train:
-            slopes = gradients(units, row)
+            slopes = gradients(units, row, negative_slope)
             units = tuple(Unit(*(value - rate * slope for value, slope in zip(u, g, strict=True)))
                           for u, g in zip(units, slopes, strict=True))
     return units
@@ -93,8 +93,8 @@ print("Twin units after ten epochs:", train_network(twins))
 validation = [(3, 11, 66), (5, 20, 82), (2, 9, 60)]
 
 
-def validation_mae(units):
-    return sum(abs(predict(units, h, n) - y) for h, n, y in validation) / len(validation)
+def validation_mae(units, negative_slope=0.0):
+    return sum(abs(predict(units, h, n, negative_slope) - y) for h, n, y in validation) / len(validation)
 
 
 trials = []
@@ -116,3 +116,11 @@ print("Week 4, silent unit alone (ReLU and leaky ReLU):",
 # Even below zero, the hidden bias and output weight now both receive a gradient.
 print("Week 4, silent unit gradients (leaky ReLU):",
       gradients([silent], train[3], negative_slope=0.1)[0])
+
+# Paired experiment: start from the same seed with two inactive ReLU units.
+# Keep the training rows, update rate and epoch count fixed across runs.
+start = initialize(4)
+for slope in (0.0, 0.1):
+    end = train_network(start, negative_slope=slope)
+    print(f"Seed 4, negative slope {slope}: parameters moved {end != start}, "
+          f"validation MAE {validation_mae(end, slope):.3f} points")
