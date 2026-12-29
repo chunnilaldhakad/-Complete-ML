@@ -115,3 +115,15 @@ def batch_step(weights, rate):
 # favors the middle band, which occurs in three of the six training weeks.
 initial = [[0.0, 0.0, 0.0] for _ in bands]
 assert batch_step(initial, 1.0)[1][0] > 0
+
+
+def mean_loss(weights, rows):
+    return sum(cross_entropy(logits(weights, features(h, n)), target(s))
+               for h, n, s in rows) / len(rows)
+
+
+weights = initial
+for _ in range(300):
+    weights = batch_step(weights, rate=0.5)
+print("Mean training loss, before and after:", mean_loss(initial, train), mean_loss(weights, train))
+assert mean_loss(weights, train) < mean_loss(initial, train)
