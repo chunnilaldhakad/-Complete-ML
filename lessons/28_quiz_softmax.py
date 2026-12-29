@@ -98,3 +98,20 @@ epsilon = 1e-5
 measured = (perturbed_loss(epsilon) - perturbed_loss(-epsilon)) / (2 * epsilon)
 calculated = weight_gradient(example_weights, example_inputs, 2)[2][1]
 assert isclose(measured, calculated, abs_tol=1e-8)
+
+
+def batch_step(weights, rate):
+    totals = [[0.0 for _ in row] for row in weights]
+    for hours, exercises, score in train:
+        gradient = weight_gradient(weights, features(hours, exercises), target(score))
+        for total_row, gradient_row in zip(totals, gradient, strict=True):
+            for j, value in enumerate(gradient_row):
+                total_row[j] += value
+    return [[w - rate * g / len(train) for w, g in zip(row, total, strict=True)]
+            for row, total in zip(weights, totals, strict=True)]
+
+
+# At zero weights all bands start equally likely. The first bias update
+# favors the middle band, which occurs in three of the six training weeks.
+initial = [[0.0, 0.0, 0.0] for _ in bands]
+assert batch_step(initial, 1.0)[1][0] > 0
