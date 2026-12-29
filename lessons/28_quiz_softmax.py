@@ -52,3 +52,15 @@ probabilities = softmax(scores)
 assert isclose(sum(probabilities), 1.0)
 assert softmax([s + 1000 for s in scores]) == probabilities
 print("Week 4 probabilities:", probabilities)
+
+
+def cross_entropy(scores, label):
+    peak = max(scores)
+    log_total = log(sum(exp(s - peak) for s in scores))
+    return (peak - scores[label]) + log_total
+
+
+# Even a correct prediction has a cost when its confidence is low.
+assert isclose(cross_entropy(scores, 2), -log(probabilities[2]))
+assert isclose(cross_entropy([0, 0, 0], 2), log(3))
+assert cross_entropy([1000, 0, -1000], 2) == 2000
