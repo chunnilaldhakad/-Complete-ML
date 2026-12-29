@@ -274,7 +274,7 @@ The first eight extra exercises add 5 score points. The next eight add 2.5 becau
 
 The final experiment fixes the fitted output coefficients, adjusts the incoming weights using training weeks only, then compares the two versions on the same three validation weeks. 
 
-## Lesson 27 · Neural-network initialization (steps 218–229)
+## Lesson 27 · Neural-network initialization (steps 218–232)
 
 Run `python -i lessons/27_initialization.py`. Compare the two activation counts printed for each seed with its error on the three validation weeks.
 
@@ -301,3 +301,22 @@ for slope in (0.0, 0.1):
 ```
 
 Ordinary ReLU gives a zero gradient here. With leaky ReLU the prediction is 58, so the residual is −8. Multiplying by the output weight (10) and the negative-side slope (0.1) gives a gradient of −8 with respect to `z`. A small gradient-descent step therefore increases `z` and moves the prediction toward 66. The assertion checks this derivative by evaluating the loss on either side of −2.
+
+## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–243)
+
+Run `python -i lessons/28_quiz_softmax.py` to fit a three-band classifier on the six training weeks. The hidden features stay fixed while each band learns its own output weights. The training cross-entropy falls from 1.099 to 0.390.
+
+**Exercise · How confident is each held-out prediction?** In the same Python session, compare the predicted band, its probability and the observed band for the three validation weeks from lesson 27.
+
+```python
+validation = [(3, 11, 66), (5, 20, 82), (2, 9, 60)]
+correct = 0
+for hours, exercises, score in validation:
+    probs = softmax(logits(weights, features(hours, exercises)))
+    predicted = max(range(len(bands)), key=probs.__getitem__)
+    correct += predicted == target(score)
+    print(bands[predicted], round(probs[predicted], 3), bands[target(score)])
+print(correct, "of", len(validation), "correct")
+```
+
+All three bands are correct in this small example. The first week's winning probability is only 0.540. Inspect its other two probabilities and explain how a model can choose the correct band while assigning substantial probability to alternatives.
