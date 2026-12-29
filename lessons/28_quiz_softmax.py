@@ -86,3 +86,15 @@ def weight_gradient(weights, inputs, label):
 # Week 1 activates neither hidden feature, so only the biases can learn.
 week_one_gradient = weight_gradient(example_weights, features(2, 8), target(58))
 assert all(row[0] != 0 and row[1:] == [0.0, 0.0] for row in week_one_gradient)
+
+
+def perturbed_loss(change):
+    shifted = [list(row) for row in example_weights]
+    shifted[2][1] += change
+    return cross_entropy(logits(shifted, example_inputs), 2)
+
+
+epsilon = 1e-5
+measured = (perturbed_loss(epsilon) - perturbed_loss(-epsilon)) / (2 * epsilon)
+calculated = weight_gradient(example_weights, example_inputs, 2)[2][1]
+assert isclose(measured, calculated, abs_tol=1e-8)
