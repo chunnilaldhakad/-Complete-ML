@@ -38,3 +38,17 @@ example_inputs = features(5, 18)
 scores = logits(example_weights, example_inputs)
 print("Week 4 logits:", scores)
 assert scores == [-0.1875, 0.5, 0.5625]
+
+
+def softmax(scores):
+    peak = max(scores)
+    masses = [exp(score - peak) for score in scores]
+    total = sum(masses)
+    return [mass / total for mass in masses]
+
+
+# Adding the same constant to every logit preserves the probabilities.
+probabilities = softmax(scores)
+assert isclose(sum(probabilities), 1.0)
+assert softmax([s + 1000 for s in scores]) == probabilities
+print("Week 4 probabilities:", probabilities)
