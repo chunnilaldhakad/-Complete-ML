@@ -26,3 +26,15 @@ def features(hours, exercises):
 
 assert features(2, 8) == (1.0, 0.0, 0.0)
 assert features(5, 18) == (1.0, 0.6875, 0.1875)
+
+
+def logits(weights, inputs):
+    return [sum(w * x for w, x in zip(row, inputs, strict=True)) for row in weights]
+
+
+# Each row produces one class score. The largest score predicts the band.
+example_weights = [(0.5, -1, 0), (0, 1, -1), (-0.5, 1, 2)]
+example_inputs = features(5, 18)
+scores = logits(example_weights, example_inputs)
+print("Week 4 logits:", scores)
+assert scores == [-0.1875, 0.5, 0.5625]
