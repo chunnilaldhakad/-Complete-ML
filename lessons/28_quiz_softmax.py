@@ -15,3 +15,14 @@ def target(score):
 
 print("Training targets:", [bands[target(score)] for _, _, score in train])
 assert [target(s) for s in (64, 65, 74, 75)] == [0, 1, 1, 2]
+
+
+# Two fixed ReLUs switch on at different activity levels. The constant
+# feature lets each output learn a bias even when both ReLUs are zero.
+def features(hours, exercises):
+    activity = 0.5 * hours / 4 + 0.5 * exercises / 16
+    return (1.0, max(0.0, activity - 0.5), max(0.0, activity - 1.0))
+
+
+assert features(2, 8) == (1.0, 0.0, 0.0)
+assert features(5, 18) == (1.0, 0.6875, 0.1875)
