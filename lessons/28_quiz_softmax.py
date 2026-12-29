@@ -64,3 +64,15 @@ def cross_entropy(scores, label):
 assert isclose(cross_entropy(scores, 2), -log(probabilities[2]))
 assert isclose(cross_entropy([0, 0, 0], 2), log(3))
 assert cross_entropy([1000, 0, -1000], 2) == 2000
+
+
+def logit_gradient(scores, label):
+    errors = softmax(scores)
+    errors[label] -= 1
+    return errors
+
+
+# Gradient descent raises the observed class score and lowers the others.
+errors = logit_gradient(scores, target(train[3][2]))
+assert errors[2] < 0 < min(errors[:2])
+assert isclose(sum(errors), 0.0, abs_tol=1e-12)
