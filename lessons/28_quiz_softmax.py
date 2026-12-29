@@ -76,3 +76,13 @@ def logit_gradient(scores, label):
 errors = logit_gradient(scores, target(train[3][2]))
 assert errors[2] < 0 < min(errors[:2])
 assert isclose(sum(errors), 0.0, abs_tol=1e-12)
+
+
+def weight_gradient(weights, inputs, label):
+    errors = logit_gradient(logits(weights, inputs), label)
+    return [[error * x for x in inputs] for error in errors]
+
+
+# Week 1 activates neither hidden feature, so only the biases can learn.
+week_one_gradient = weight_gradient(example_weights, features(2, 8), target(58))
+assert all(row[0] != 0 and row[1:] == [0.0, 0.0] for row in week_one_gradient)
