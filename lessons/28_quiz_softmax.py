@@ -127,3 +127,20 @@ for _ in range(300):
     weights = batch_step(weights, rate=0.5)
 print("Mean training loss, before and after:", mean_loss(initial, train), mean_loss(weights, train))
 assert mean_loss(weights, train) < mean_loss(initial, train)
+
+
+def feature_gradient(weights, inputs, label):
+    errors = logit_gradient(logits(weights, inputs), label)
+    # Column zero holds output biases. Each remaining column connects one
+    # hidden feature to all three classes, so its gradient sums three paths.
+    return [sum(error * row[j] for error, row in zip(errors, weights, strict=True))
+            for j in range(1, len(inputs))]
+
+
+upstream = feature_gradient(example_weights, example_inputs, 2)
+for j, derivative in enumerate(upstream, start=1):
+    plus, minus = list(example_inputs), list(example_inputs)
+    plus[j] += epsilon
+    minus[j] -= epsilon
+    change = cross_entropy(logits(example_weights, plus), 2) - cross_entropy(logits(example_weights, minus), 2)
+    assert isclose(derivative, change / (2 * epsilon), abs_tol=1e-8)
