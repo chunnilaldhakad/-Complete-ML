@@ -144,3 +144,15 @@ for j, derivative in enumerate(upstream, start=1):
     minus[j] -= epsilon
     change = cross_entropy(logits(example_weights, plus), 2) - cross_entropy(logits(example_weights, minus), 2)
     assert isclose(derivative, change / (2 * epsilon), abs_tol=1e-8)
+
+
+def threshold_gradient(weights, inputs, label):
+    # h = max(0, activity - threshold). Above threshold, dh/dthreshold
+    # is -1. At an inactive unit or exactly at the kink, use zero.
+    upstream = feature_gradient(weights, inputs, label)
+    return [-g if h > 0 else 0.0 for g, h in zip(upstream, inputs[1:], strict=True)]
+
+
+middle_inputs = features(3, 12)
+middle_gradient = threshold_gradient(example_weights, middle_inputs, target(65))
+assert middle_gradient[0] != 0 and middle_gradient[1] == 0
