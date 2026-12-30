@@ -19,9 +19,9 @@ assert [target(s) for s in (64, 65, 74, 75)] == [0, 1, 1, 2]
 
 # Two fixed ReLUs switch on at different activity levels. The constant
 # feature lets each output learn a bias even when both ReLUs are zero.
-def features(hours, exercises):
+def features(hours, exercises, thresholds=(0.5, 1.0)):
     activity = 0.5 * hours / 4 + 0.5 * exercises / 16
-    return (1.0, max(0.0, activity - 0.5), max(0.0, activity - 1.0))
+    return (1.0, max(0.0, activity - thresholds[0]), max(0.0, activity - thresholds[1]))
 
 
 assert features(2, 8) == (1.0, 0.0, 0.0)
@@ -156,3 +156,15 @@ def threshold_gradient(weights, inputs, label):
 middle_inputs = features(3, 12)
 middle_gradient = threshold_gradient(example_weights, middle_inputs, target(65))
 assert middle_gradient[0] != 0 and middle_gradient[1] == 0
+
+
+# Move only the first threshold on week 4 and compare the measured
+# loss slope with backpropagation. Both perturbations keep its ReLU on.
+def threshold_loss(change):
+    inputs = features(5, 18, thresholds=(0.5 + change, 1.0))
+    return cross_entropy(logits(example_weights, inputs), 2)
+
+
+measured_threshold = (threshold_loss(epsilon) - threshold_loss(-epsilon)) / (2 * epsilon)
+assert isclose(threshold_gradient(example_weights, example_inputs, 2)[0],
+               measured_threshold, abs_tol=1e-8)
