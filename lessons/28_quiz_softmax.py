@@ -168,3 +168,23 @@ def threshold_loss(change):
 measured_threshold = (threshold_loss(epsilon) - threshold_loss(-epsilon)) / (2 * epsilon)
 assert isclose(threshold_gradient(example_weights, example_inputs, 2)[0],
                measured_threshold, abs_tol=1e-8)
+
+
+def joint_step(weights, thresholds, row, rate):
+    hours, exercises, score = row
+    inputs = features(hours, exercises, thresholds)
+    label = target(score)
+    # Compute both gradients at the same parameter values before updating.
+    output_grad = weight_gradient(weights, inputs, label)
+    hidden_grad = threshold_gradient(weights, inputs, label)
+    new_weights = [[w - rate * g for w, g in zip(class_weights, grad, strict=True)]
+                   for class_weights, grad in zip(weights, output_grad, strict=True)]
+    new_thresholds = tuple(t - rate * g for t, g in zip(thresholds, hidden_grad, strict=True))
+    return new_weights, new_thresholds
+
+
+updated_weights, updated_thresholds = joint_step(example_weights, (0.5, 1.0), train[3], rate=0.01)
+updated_inputs = features(5, 18, updated_thresholds)
+updated_loss = cross_entropy(logits(updated_weights, updated_inputs), 2)
+print("Week 4 loss before and after a joint step:", cross_entropy(scores, 2), updated_loss)
+assert updated_loss < cross_entropy(scores, 2)
