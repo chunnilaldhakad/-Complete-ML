@@ -302,7 +302,7 @@ for slope in (0.0, 0.1):
 
 Ordinary ReLU gives a zero gradient here. With leaky ReLU the prediction is 58, so the residual is −8. Multiplying by the output weight (10) and the negative-side slope (0.1) gives a gradient of −8 with respect to `z`. A small gradient-descent step therefore increases `z` and moves the prediction toward 66. The assertion checks this derivative by evaluating the loss on either side of −2.
 
-## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–248)
+## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–249)
 
 Run `python -i lessons/28_quiz_softmax.py` to fit a three-band classifier on the six training weeks. The hidden features stay fixed while each band learns its own output weights. The training cross-entropy falls from 1.099 to 0.390.
 
@@ -330,4 +330,14 @@ first_weights, first_thresholds = joint_step(initial, thresholds, row, rate=0.01
 assert first_weights != initial and first_thresholds == thresholds
 _, second_thresholds = joint_step(first_weights, first_thresholds, row, rate=0.01)
 assert second_thresholds != thresholds
+```
+
+**Step 249 · Can an active unit receive zero gradient?** Give the first hidden feature the same weight in every class. Changing that feature adds the same amount to all three logits. Softmax preserves the probabilities, so the three gradient contributions cancel.
+
+```python
+shared = [[bias, 2.0, late] for bias, early, late in example_weights]
+early_grad, late_grad = feature_gradient(shared, example_inputs, 2)
+assert example_inputs[1] > 0
+assert isclose(early_grad, 0.0, abs_tol=1e-12)
+assert abs(late_grad) > 1e-6
 ```
