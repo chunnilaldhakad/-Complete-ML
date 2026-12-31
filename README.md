@@ -302,7 +302,7 @@ for slope in (0.0, 0.1):
 
 Ordinary ReLU gives a zero gradient here. With leaky ReLU the prediction is 58, so the residual is −8. Multiplying by the output weight (10) and the negative-side slope (0.1) gives a gradient of −8 with respect to `z`. A small gradient-descent step therefore increases `z` and moves the prediction toward 66. The assertion checks this derivative by evaluating the loss on either side of −2.
 
-## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–252)
+## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–253)
 
 Run `python -i lessons/28_quiz_softmax.py` to fit a three-band classifier on the six training weeks. The hidden features stay fixed while each band learns its own output weights. The training cross-entropy falls from 1.099 to 0.390.
 
@@ -383,4 +383,22 @@ for epoch in range(30):
     for row in train:
         w, t = joint_step(w, t, row, rate=0.05)
 print("Learned thresholds and coverage:", t, coverage(t))
+```
+
+**Step 253 · Do moving thresholds improve held-out loss?** Start both models from the same weights. Match the example order, learning rate and update count. Freeze the thresholds in one run, then compare mean cross-entropy on three held-out weeks.
+
+```python
+def compare_thresholds(learn):
+    w, t = example_weights, (0.5, 1.0)
+    for epoch in range(30):
+        for row in train:
+            w, next_t = joint_step(w, t, row, rate=0.05)
+            if learn:
+                t = next_t
+    held_out = [(3, 11, 66), (5, 20, 82), (2, 9, 60)]
+    losses = [cross_entropy(logits(w, features(h, n, t)), target(s))
+              for h, n, s in held_out]
+    return sum(losses) / len(losses)
+
+print("Frozen and learned:", compare_thresholds(False), compare_thresholds(True))
 ```
