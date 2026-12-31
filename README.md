@@ -302,7 +302,7 @@ for slope in (0.0, 0.1):
 
 Ordinary ReLU gives a zero gradient here. With leaky ReLU the prediction is 58, so the residual is −8. Multiplying by the output weight (10) and the negative-side slope (0.1) gives a gradient of −8 with respect to `z`. A small gradient-descent step therefore increases `z` and moves the prediction toward 66. The assertion checks this derivative by evaluating the loss on either side of −2.
 
-## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–251)
+## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–252)
 
 Run `python -i lessons/28_quiz_softmax.py` to fit a three-band classifier on the six training weeks. The hidden features stay fixed while each band learns its own output weights. The training cross-entropy falls from 1.099 to 0.390.
 
@@ -368,4 +368,19 @@ forward = two_week_prediction([train[1], train[3]])
 reverse = two_week_prediction([train[3], train[1]])
 print(forward, reverse)
 assert abs(forward[2] - reverse[2]) > 1e-6
+```
+
+**Step 252 · How many training weeks activate each unit?** A learned threshold can cross a training example's activity level. Count how many weeks supply each hidden unit with a positive activation before and after repeated updates.
+
+```python
+def coverage(thresholds):
+    rows = [features(h, n, thresholds) for h, n, _ in train]
+    return [sum(row[j] > 0 for row in rows) for j in (1, 2)]
+
+w, t = example_weights, (0.5, 1.0)
+print("Initial coverage:", coverage(t))
+for epoch in range(30):
+    for row in train:
+        w, t = joint_step(w, t, row, rate=0.05)
+print("Learned thresholds and coverage:", t, coverage(t))
 ```
