@@ -302,7 +302,7 @@ for slope in (0.0, 0.1):
 
 Ordinary ReLU gives a zero gradient here. With leaky ReLU the prediction is 58, so the residual is −8. Multiplying by the output weight (10) and the negative-side slope (0.1) gives a gradient of −8 with respect to `z`. A small gradient-descent step therefore increases `z` and moves the prediction toward 66. The assertion checks this derivative by evaluating the loss on either side of −2.
 
-## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–249)
+## Lesson 28 · Classify quiz scores with a softmax output layer (steps 233–250)
 
 Run `python -i lessons/28_quiz_softmax.py` to fit a three-band classifier on the six training weeks. The hidden features stay fixed while each band learns its own output weights. The training cross-entropy falls from 1.099 to 0.390.
 
@@ -340,4 +340,17 @@ early_grad, late_grad = feature_gradient(shared, example_inputs, 2)
 assert example_inputs[1] > 0
 assert isclose(early_grad, 0.0, abs_tol=1e-12)
 assert abs(late_grad) > 1e-6
+```
+
+**Step 250 · Does an update help a different score band?** Train once on week 4, then measure the change in loss for each training week. Shared parameters let one example affect predictions for others. Look for a positive change and a negative change.
+
+```python
+changes = []
+for h, n, score in train:
+    y = target(score)
+    before = cross_entropy(logits(example_weights, features(h, n)), y)
+    after = cross_entropy(logits(updated_weights, features(h, n, updated_thresholds)), y)
+    changes.append(after - before)
+print([round(delta, 4) for delta in changes])
+assert min(changes) < 0 < max(changes)
 ```
