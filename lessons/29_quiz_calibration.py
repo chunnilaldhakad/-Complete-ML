@@ -125,3 +125,14 @@ warm = temperature_softmax(raw_logits, 2.0)
 assert cool[2] > base[2] > warm[2]
 assert all(isclose(sum(p), 1.0) for p in (cool, base, warm))
 print("Top probability by T (0.5, 1.0, 2.0):", round(cool[2], 3), round(base[2], 3), round(warm[2], 3))
+
+
+def entropy(probs):
+    """Shannon entropy in nats for a discrete probability vector."""
+    return -sum(p * log(p) for p in probs if p > 0.0)
+
+
+assert isclose(entropy([1.0, 0.0, 0.0]), 0.0, abs_tol=1e-12)
+assert isclose(entropy([1 / 3, 1 / 3, 1 / 3]), log(3))
+assert entropy(cool) < entropy(base) < entropy(warm)
+print("Entropy by T (0.5, 1.0, 2.0):", round(entropy(cool), 3), round(entropy(base), 3), round(entropy(warm), 3))
