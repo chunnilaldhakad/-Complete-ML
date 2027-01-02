@@ -424,3 +424,5 @@ Run `python3 lessons/29_quiz_calibration.py` from the repository root. This less
 **Step 261 · Preserving argmax under scaling.** Because dividing every logit by a positive `T` is strictly order-preserving, temperature scaling recalibrates confidence without changing any predicted quiz band or classification accuracy.
 
 **Step 262 · Fit temperature on held-out logits.** `fit_temperature` searches candidate values of `T` to minimize mean cross-entropy on a separate calibration split, softening overconfident misses without touching the training weights.
+
+**Step 263 · Label smoothing.** `smooth_target` reserves a small mass `alpha` evenly across all classes. On an already confident prediction, `smoothed_cross_entropy` keeps a positive floor loss so training does not push logits toward infinity.
