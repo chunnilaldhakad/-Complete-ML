@@ -408,3 +408,5 @@ print("Frozen and learned:", compare_thresholds(False), compare_thresholds(True)
 Run `python3 lessons/29_quiz_calibration.py` from the repository root. This lesson uses only the Python standard library to inspect how well a classifier's stated probabilities match observed outcomes.
 
 **Step 254 · Group confidences into fixed-width bins.** `calibration_bins` partitions probabilities in `[0, 1]` into equal intervals and records each bin's count, mean confidence and empirical accuracy. Confidence `1.0` maps to the final bin instead of overflowing past `num_bins - 1`.
+
+**Step 255 · Expected calibration error (ECE).** `expected_calibration_error` weights each nonempty bin's `|accuracy - confidence|` gap by its fraction of examples. A perfectly matched set of bins gives `0.0`, while systematic overconfidence raises the average gap.

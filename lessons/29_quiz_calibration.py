@@ -36,3 +36,23 @@ assert sample_bins[4][2] == 2
 assert isclose(sample_bins[4][3], 0.9)
 assert isclose(sample_bins[4][4], 1.0)
 print("Calibration bins:", sample_bins)
+
+
+def expected_calibration_error(bins):
+    """Weighted mean absolute gap between accuracy and confidence."""
+    total = sum(count for _, _, count, _, _ in bins)
+    if total == 0:
+        return 0.0
+    return sum((count / total) * abs(acc - conf)
+               for _, _, count, conf, acc in bins if count > 0)
+
+
+perfect_bins = calibration_bins([0.25, 0.25, 0.75, 0.75], [1, 0, 1, 1], num_bins=2)
+# Bin [0, 0.5): conf=0.25, acc=0.50 (gap 0.25). Bin [0.5, 1.0]: conf=0.75, acc=1.00 (gap 0.25).
+assert isclose(expected_calibration_error(perfect_bins), 0.25)
+exact_bins = calibration_bins([0.5, 0.5, 0.9, 0.9], [1, 0, 1, 1], num_bins=2)
+# All four values >= 0.5 land in bin [0.5, 1.0]: conf=0.70, acc=0.75 (gap 0.05).
+assert isclose(expected_calibration_error(exact_bins), 0.05)
+zero_gap_bins = calibration_bins([0.5, 0.5, 1.0, 1.0], [1, 0, 1, 1], num_bins=2)
+assert isclose(expected_calibration_error(zero_gap_bins), 0.0)
+print("Sample ECE:", round(expected_calibration_error(sample_bins), 4))
