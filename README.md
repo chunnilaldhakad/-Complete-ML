@@ -402,3 +402,9 @@ def compare_thresholds(learn):
 
 print("Frozen and learned:", compare_thresholds(False), compare_thresholds(True))
 ```
+
+## Lesson 29 · Probability calibration and scoring rules (steps 254–264)
+
+Run `python3 lessons/29_quiz_calibration.py` from the repository root. This lesson uses only the Python standard library to inspect how well a classifier's stated probabilities match observed outcomes.
+
+**Step 254 · Group confidences into fixed-width bins.** `calibration_bins` partitions probabilities in `[0, 1]` into equal intervals and records each bin's count, mean confidence and empirical accuracy. Confidence `1.0` maps to the final bin instead of overflowing past `num_bins - 1`.
