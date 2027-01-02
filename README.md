@@ -412,3 +412,5 @@ Run `python3 lessons/29_quiz_calibration.py` from the repository root. This less
 **Step 255 · Expected calibration error (ECE).** `expected_calibration_error` weights each nonempty bin's `|accuracy - confidence|` gap by its fraction of examples. A perfectly matched set of bins gives `0.0`, while systematic overconfidence raises the average gap.
 
 **Step 256 · Worst-case gap with MCE.** `max_calibration_error` takes the largest `|accuracy - confidence|` across nonempty bins. When eight well-calibrated predictions sit beside two overconfident misses, ECE stays `0.19` while MCE flags the `0.95` gap.
+
+**Step 257 · Multiclass Brier score.** `multiclass_brier_score` sums squared differences between predicted probabilities and the one-hot label vector, ranging from `0.0` (perfect certainty on the true class) to `2.0` (certainty on a wrong class).
