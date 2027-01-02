@@ -73,3 +73,19 @@ assert isclose(skewed_ece, 0.19)
 assert isclose(skewed_mce, 0.95)
 assert skewed_mce > skewed_ece
 print("Skewed ECE vs MCE:", round(skewed_ece, 3), round(skewed_mce, 3))
+
+
+def multiclass_brier_score(probs, label):
+    """Sum of squared errors between predicted probabilities and the one-hot label."""
+    if not isclose(sum(probs), 1.0, abs_tol=1e-9):
+        raise ValueError("probabilities must sum to 1")
+    return sum((p - (1.0 if i == label else 0.0)) ** 2 for i, p in enumerate(probs))
+
+
+assert isclose(multiclass_brier_score([1.0, 0.0, 0.0], 0), 0.0)
+assert isclose(multiclass_brier_score([0.0, 1.0, 0.0], 0), 2.0)
+assert multiclass_brier_score([0.8, 0.1, 0.1], 0) < multiclass_brier_score([0.5, 0.3, 0.2], 0)
+assert multiclass_brier_score([0.1, 0.8, 0.1], 0) > multiclass_brier_score([0.4, 0.5, 0.1], 0)
+print("Brier (confident right vs wrong):",
+      round(multiclass_brier_score([0.8, 0.1, 0.1], 0), 3),
+      round(multiclass_brier_score([0.1, 0.8, 0.1], 0), 3))
