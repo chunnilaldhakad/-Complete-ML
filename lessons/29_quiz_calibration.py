@@ -149,3 +149,27 @@ for temp in (0.5, 1.0, 2.0, 4.0):
     preds = [top_class(temperature_softmax(row, temp)) for row in val_logits]
     assert preds == baseline_preds
 print("Validation predictions preserved across temperatures:", baseline_preds)
+
+
+def mean_nll(logit_rows, labels, temperature=1.0):
+    total = 0.0
+    for row, label in zip(logit_rows, labels, strict=True):
+        probs = temperature_softmax(row, temperature)
+        total += -log(max(probs[label], 1e-15))
+    return total / len(labels)
+
+
+def fit_temperature(logit_rows, labels, candidates):
+    """Choose the candidate temperature minimizing validation cross-entropy."""
+    return min(candidates, key=lambda t: mean_nll(logit_rows, labels, t))
+
+
+overconf_logits = [[0.0, 4.5, 0.0], [0.0, 0.0, 4.5], [4.0, 3.0, 0.0]]
+overconf_labels = [1, 2, 1]
+candidates = [0.5, 1.0, 1.5, 2.0, 3.0, 4.0]
+best_t = fit_temperature(overconf_logits, overconf_labels, candidates)
+assert best_t > 1.0
+assert mean_nll(overconf_logits, overconf_labels, best_t) < mean_nll(overconf_logits, overconf_labels, 1.0)
+print("Best T and NLL drop:", best_t,
+      round(mean_nll(overconf_logits, overconf_labels, 1.0), 3), "->",
+      round(mean_nll(overconf_logits, overconf_labels, best_t), 3))

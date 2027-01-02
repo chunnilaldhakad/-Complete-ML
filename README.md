@@ -422,3 +422,5 @@ Run `python3 lessons/29_quiz_calibration.py` from the repository root. This less
 **Step 260 · Prediction entropy.** `entropy` measures spread in nats, from `0` for a certain prediction to `log(K)` for uniform guessing across `K` classes. Increasing temperature raises entropy monotonically on distinct logits.
 
 **Step 261 · Preserving argmax under scaling.** Because dividing every logit by a positive `T` is strictly order-preserving, temperature scaling recalibrates confidence without changing any predicted quiz band or classification accuracy.
+
+**Step 262 · Fit temperature on held-out logits.** `fit_temperature` searches candidate values of `T` to minimize mean cross-entropy on a separate calibration split, softening overconfident misses without touching the training weights.
