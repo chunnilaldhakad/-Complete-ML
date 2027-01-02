@@ -56,3 +56,20 @@ assert isclose(expected_calibration_error(exact_bins), 0.05)
 zero_gap_bins = calibration_bins([0.5, 0.5, 1.0, 1.0], [1, 0, 1, 1], num_bins=2)
 assert isclose(expected_calibration_error(zero_gap_bins), 0.0)
 print("Sample ECE:", round(expected_calibration_error(sample_bins), 4))
+
+
+def max_calibration_error(bins):
+    """Largest absolute gap between accuracy and confidence across nonempty bins."""
+    gaps = [abs(acc - conf) for _, _, count, conf, acc in bins if count > 0]
+    return max(gaps, default=0.0)
+
+
+skewed_conf = [0.5] * 8 + [0.95, 0.95]
+skewed_out = [1, 0] * 4 + [0, 0]
+skewed_bins = calibration_bins(skewed_conf, skewed_out, num_bins=5)
+skewed_ece = expected_calibration_error(skewed_bins)
+skewed_mce = max_calibration_error(skewed_bins)
+assert isclose(skewed_ece, 0.19)
+assert isclose(skewed_mce, 0.95)
+assert skewed_mce > skewed_ece
+print("Skewed ECE vs MCE:", round(skewed_ece, 3), round(skewed_mce, 3))
