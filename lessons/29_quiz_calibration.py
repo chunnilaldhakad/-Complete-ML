@@ -105,3 +105,23 @@ prior_brier = mean_brier(prior_probs, train_labels)
 assert isclose(uniform_brier, 2 / 3)
 assert prior_brier < uniform_brier
 print("Baseline Brier (uniform vs prior):", round(uniform_brier, 4), round(prior_brier, 4))
+
+
+def temperature_softmax(scores, temperature=1.0):
+    """Apply softmax after dividing logits by a positive temperature."""
+    if temperature <= 0:
+        raise ValueError("temperature must be positive")
+    scaled = [s / temperature for s in scores]
+    peak = max(scaled)
+    masses = [exp(s - peak) for s in scaled]
+    total = sum(masses)
+    return [m / total for m in masses]
+
+
+raw_logits = [0.2, 1.4, 2.6]
+cool = temperature_softmax(raw_logits, 0.5)
+base = temperature_softmax(raw_logits, 1.0)
+warm = temperature_softmax(raw_logits, 2.0)
+assert cool[2] > base[2] > warm[2]
+assert all(isclose(sum(p), 1.0) for p in (cool, base, warm))
+print("Top probability by T (0.5, 1.0, 2.0):", round(cool[2], 3), round(base[2], 3), round(warm[2], 3))
