@@ -89,3 +89,19 @@ assert multiclass_brier_score([0.1, 0.8, 0.1], 0) > multiclass_brier_score([0.4,
 print("Brier (confident right vs wrong):",
       round(multiclass_brier_score([0.8, 0.1, 0.1], 0), 3),
       round(multiclass_brier_score([0.1, 0.8, 0.1], 0), 3))
+
+
+def mean_brier(prob_rows, labels):
+    return sum(multiclass_brier_score(p, y) for p, y in zip(prob_rows, labels, strict=True)) / len(labels)
+
+
+# Training band labels from lesson 28: two below 65, three 65-74, one 75+.
+train_labels = [0, 1, 1, 2, 0, 1]
+uniform_probs = [[1 / 3, 1 / 3, 1 / 3] for _ in train_labels]
+prior = [train_labels.count(c) / len(train_labels) for c in range(3)]
+prior_probs = [prior for _ in train_labels]
+uniform_brier = mean_brier(uniform_probs, train_labels)
+prior_brier = mean_brier(prior_probs, train_labels)
+assert isclose(uniform_brier, 2 / 3)
+assert prior_brier < uniform_brier
+print("Baseline Brier (uniform vs prior):", round(uniform_brier, 4), round(prior_brier, 4))

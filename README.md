@@ -414,3 +414,5 @@ Run `python3 lessons/29_quiz_calibration.py` from the repository root. This less
 **Step 256 · Worst-case gap with MCE.** `max_calibration_error` takes the largest `|accuracy - confidence|` across nonempty bins. When eight well-calibrated predictions sit beside two overconfident misses, ECE stays `0.19` while MCE flags the `0.95` gap.
 
 **Step 257 · Multiclass Brier score.** `multiclass_brier_score` sums squared differences between predicted probabilities and the one-hot label vector, ranging from `0.0` (perfect certainty on the true class) to `2.0` (certainty on a wrong class).
+
+**Step 258 · Baseline Brier comparison.** Predicting uniform probabilities `(1/3, 1/3, 1/3)` across three quiz bands yields a Brier score of `2/3`. Matching the empirical class frequencies lowers the baseline without using any input features.
