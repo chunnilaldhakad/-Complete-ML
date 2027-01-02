@@ -418,3 +418,5 @@ Run `python3 lessons/29_quiz_calibration.py` from the repository root. This less
 **Step 258 · Baseline Brier comparison.** Predicting uniform probabilities `(1/3, 1/3, 1/3)` across three quiz bands yields a Brier score of `2/3`. Matching the empirical class frequencies lowers the baseline without using any input features.
 
 **Step 259 · Temperature scaling.** `temperature_softmax` divides each logit by `T > 0` before applying stable softmax. Temperatures below `1` sharpen the distribution toward the largest logit, while values above `1` soften confidence.
+
+**Step 260 · Prediction entropy.** `entropy` measures spread in nats, from `0` for a certain prediction to `log(K)` for uniform guessing across `K` classes. Increasing temperature raises entropy monotonically on distinct logits.
