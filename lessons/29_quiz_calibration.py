@@ -136,3 +136,16 @@ assert isclose(entropy([1.0, 0.0, 0.0]), 0.0, abs_tol=1e-12)
 assert isclose(entropy([1 / 3, 1 / 3, 1 / 3]), log(3))
 assert entropy(cool) < entropy(base) < entropy(warm)
 print("Entropy by T (0.5, 1.0, 2.0):", round(entropy(cool), 3), round(entropy(base), 3), round(entropy(warm), 3))
+
+
+def top_class(probs):
+    return max(range(len(probs)), key=probs.__getitem__)
+
+
+val_logits = [[0.2, 2.8, 0.5], [-1.0, 0.4, 3.2], [2.4, 2.1, -0.5]]
+val_labels = [1, 2, 1]
+baseline_preds = [top_class(temperature_softmax(row, 1.0)) for row in val_logits]
+for temp in (0.5, 1.0, 2.0, 4.0):
+    preds = [top_class(temperature_softmax(row, temp)) for row in val_logits]
+    assert preds == baseline_preds
+print("Validation predictions preserved across temperatures:", baseline_preds)
