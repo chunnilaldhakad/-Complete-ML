@@ -194,3 +194,25 @@ hard_loss = smoothed_cross_entropy([0.0, 6.0, 0.0], 1, alpha=0.0)
 smooth_loss = smoothed_cross_entropy([0.0, 6.0, 0.0], 1, alpha=0.15)
 assert smooth_loss > hard_loss
 print("Hard vs smoothed loss at high logit:", round(hard_loss, 4), round(smooth_loss, 4))
+
+
+def evaluate_with_abstention(prob_rows, labels, min_confidence):
+    """Return (coverage, selective_accuracy) when uncertain rows are deferred."""
+    accepted = [(top_class(p), max(p), y)
+                for p, y in zip(prob_rows, labels, strict=True)
+                if max(p) >= min_confidence]
+    coverage = len(accepted) / len(prob_rows)
+    if not accepted:
+        return 0.0, None
+    correct = sum(pred == y for pred, _, y in accepted)
+    return coverage, correct / len(accepted)
+
+
+calibrated_probs = [temperature_softmax(row, best_t) for row in val_logits]
+cov_all, acc_all = evaluate_with_abstention(calibrated_probs, val_labels, 0.0)
+cov_hi, acc_hi = evaluate_with_abstention(calibrated_probs, val_labels, 0.55)
+assert isclose(cov_all, 1.0) and isclose(acc_all, 2 / 3)
+assert cov_hi < cov_all and acc_hi == 1.0
+print("Abstention coverage/accuracy:",
+      (round(cov_all, 2), round(acc_all, 2)), "->",
+      (round(cov_hi, 2), round(acc_hi, 2)))

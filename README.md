@@ -426,3 +426,5 @@ Run `python3 lessons/29_quiz_calibration.py` from the repository root. This less
 **Step 262 · Fit temperature on held-out logits.** `fit_temperature` searches candidate values of `T` to minimize mean cross-entropy on a separate calibration split, softening overconfident misses without touching the training weights.
 
 **Step 263 · Label smoothing.** `smooth_target` reserves a small mass `alpha` evenly across all classes. On an already confident prediction, `smoothed_cross_entropy` keeps a positive floor loss so training does not push logits toward infinity.
+
+**Step 264 · Confidence-based abstention.** `evaluate_with_abstention` accepts predictions only when the top probability meets `min_confidence`. Raising the threshold lowers coverage but filters out ambiguous quiz-band rows where errors cluster.
