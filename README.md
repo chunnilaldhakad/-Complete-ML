@@ -416,3 +416,5 @@ Run `python3 lessons/29_quiz_calibration.py` from the repository root. This less
 **Step 257 · Multiclass Brier score.** `multiclass_brier_score` sums squared differences between predicted probabilities and the one-hot label vector, ranging from `0.0` (perfect certainty on the true class) to `2.0` (certainty on a wrong class).
 
 **Step 258 · Baseline Brier comparison.** Predicting uniform probabilities `(1/3, 1/3, 1/3)` across three quiz bands yields a Brier score of `2/3`. Matching the empirical class frequencies lowers the baseline without using any input features.
+
+**Step 259 · Temperature scaling.** `temperature_softmax` divides each logit by `T > 0` before applying stable softmax. Temperatures below `1` sharpen the distribution toward the largest logit, while values above `1` soften confidence.
