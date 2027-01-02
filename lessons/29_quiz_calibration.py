@@ -173,3 +173,24 @@ assert mean_nll(overconf_logits, overconf_labels, best_t) < mean_nll(overconf_lo
 print("Best T and NLL drop:", best_t,
       round(mean_nll(overconf_logits, overconf_labels, 1.0), 3), "->",
       round(mean_nll(overconf_logits, overconf_labels, best_t), 3))
+
+
+def smooth_target(label, num_classes, alpha=0.1):
+    """Mix a one-hot target with a uniform distribution over classes."""
+    base = alpha / num_classes
+    return [base + (1.0 - alpha if i == label else 0.0) for i in range(num_classes)]
+
+
+def smoothed_cross_entropy(scores, label, alpha=0.1):
+    probs = temperature_softmax(scores, 1.0)
+    targets = smooth_target(label, len(scores), alpha)
+    return -sum(t * log(max(p, 1e-15)) for t, p in zip(targets, probs, strict=True))
+
+
+targets = smooth_target(1, 3, alpha=0.15)
+assert isclose(sum(targets), 1.0)
+assert isclose(targets[1], 0.9) and isclose(targets[0], 0.05)
+hard_loss = smoothed_cross_entropy([0.0, 6.0, 0.0], 1, alpha=0.0)
+smooth_loss = smoothed_cross_entropy([0.0, 6.0, 0.0], 1, alpha=0.15)
+assert smooth_loss > hard_loss
+print("Hard vs smoothed loss at high logit:", round(hard_loss, 4), round(smooth_loss, 4))
